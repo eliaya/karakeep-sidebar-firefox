@@ -6,9 +6,10 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "lint": "npx --yes web-ext@10.9.0 lint --source-dir ."
+    "lint": "npx --yes web-ext@10.9.0 lint --source-dir .",
+    "build": "npx --yes web-ext@10.9.0 build --source-dir . --artifacts-dir dist --overwrite-dest"
   },
   "webExt": {
-    "ignoreFiles": ["PLAN.md", "design-system.md", "package.json", "test"]
+    "ignoreFiles": ["PLAN.md", "design-system.md", "package.json", "test", "screenshots", "dist"]
   }
 }
