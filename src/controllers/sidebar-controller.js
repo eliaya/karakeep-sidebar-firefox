@@ -234,7 +234,7 @@ export class SidebarController {
       case 'options':
         return this.browser.runtime.openOptionsPage();
       case 'open-karakeep': {
-        const url = httpUrl(this.#settings.address) && `${this.#settings.address}/dashboard/bookmarks`;
+        const url = httpUrl(this.#settings.address);
         return url && this.browser.tabs.create({ url });
       }
       case 'retry-load':
@@ -272,10 +272,14 @@ export class SidebarController {
       this.#refreshStatus();
     }
     if (changes[KEYS.outbox]) {
-      this.#outbox = changes[KEYS.outbox].newValue ?? { items: [], paused: false };
+      const { oldValue, newValue } = changes[KEYS.outbox];
+      this.#outbox = newValue ?? { items: [], paused: false };
       this.#refreshStatus();
-      // Pending rows are merged into the first page of "all"; reload it so they appear or disappear.
-      if (screenOf(this.#nav) === 'bookmarks' && this.#nav.scope.kind === 'all') this.#reloadSoon();
+      // Queued rows are merged into the first page of "all": reload it only when they appear, go or fail,
+      // not on every retry count (offline, the alarm rewrites the outbox every 5 minutes).
+      const rows = (value) => (value?.items ?? []).map((i) => `${i.clientId}:${i.state}`).join();
+      const showsAll = screenOf(this.#nav) === 'bookmarks' && this.#nav.scope.kind === 'all';
+      if (showsAll && rows(oldValue) !== rows(newValue)) this.#reloadSoon();
     }
   }
 

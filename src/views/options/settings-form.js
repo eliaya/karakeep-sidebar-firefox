@@ -26,6 +26,10 @@ export class SettingsForm extends EventTarget {
     elements.viewMode.value = viewMode;
   }
 
+  setViewMode(viewMode) {
+    this.form.elements.viewMode.value = viewMode;
+  }
+
   values() {
     const data = new FormData(this.form);
     return {

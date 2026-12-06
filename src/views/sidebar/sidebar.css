@@ -302,8 +302,7 @@ main {
   object-fit: cover;
 }
 
-.thumb > .favicon,
-.thumb > .icon {
+.thumb > .favicon {
   width: 24px;
   height: 24px;
 }

@@ -24,7 +24,11 @@ export class OptionsController {
     logs.addEventListener('clear', () => this.#clear());
     const refreshSoon = debounce(() => this.#refreshLogs(), 1000);
     this.browser.storage.onChanged.addListener((changes, area) => {
-      if (area === 'local' && changes[KEYS.logs]) refreshSoon(); // only the key name; the arrays are large
+      if (area !== 'local') return;
+      if (changes[KEYS.logs]) refreshSoon(); // only the key name; the arrays are large
+      // The sidebar's List/Grid button saves viewMode; keep the radio current so 儲存 does not undo it.
+      const viewMode = changes[KEYS.settings]?.newValue?.viewMode;
+      if (viewMode) form.setViewMode(viewMode);
     });
     await this.#refreshLogs();
   }
