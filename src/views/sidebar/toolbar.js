@@ -1,0 +1,63 @@
+// Top row: search box, add toggle, List/Grid toggle and the "more" menu.
+// Events: 'search' (raw text), 'toggle-add', 'toggle-view', 'command' ('sync' | 'options' | 'open-karakeep').
+
+import { emit } from '../dom.js';
+
+export class Toolbar extends EventTarget {
+  constructor(root, menu) {
+    super();
+    this.input = root.querySelector('input[type="search"]');
+    this.addButton = root.querySelector('[data-action="add"]');
+    this.viewButton = root.querySelector('[data-action="view"]');
+    this.menu = menu;
+    const menuButton = root.querySelector('[data-action="menu"]');
+
+    this.input.addEventListener('input', () => emit(this, 'search', this.input.value));
+    this.input.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && this.input.value) {
+        this.input.value = '';
+        emit(this, 'search', '');
+      }
+    });
+    this.addButton.addEventListener('click', () => emit(this, 'toggle-add'));
+    this.viewButton.addEventListener('click', () => emit(this, 'toggle-view'));
+    // Placed before it shows (popovers default to the centre of the viewport), focused once it is visible.
+    menu.addEventListener('beforetoggle', (e) => {
+      if (e.newState !== 'open') return;
+      const box = menuButton.getBoundingClientRect();
+      menu.style.top = `${box.bottom + 4}px`;
+      menu.style.right = `${document.documentElement.clientWidth - box.right}px`;
+    });
+    menu.addEventListener('toggle', (e) => e.newState === 'open' && menu.querySelector('button:not(:disabled)')?.focus());
+    menu.addEventListener('click', (e) => {
+      const button = e.target.closest('button[data-command]');
+      if (!button) return;
+      menu.hidePopover();
+      emit(this, 'command', button.dataset.command);
+    });
+  }
+
+  clearSearch() {
+    this.input.value = '';
+  }
+
+  setViewMode(mode) {
+    const next = mode === 'grid' ? 'list' : 'grid';
+    const label = next === 'grid' ? '切換為格狀檢視' : '切換為列表檢視';
+    this.viewButton.title = label;
+    this.viewButton.setAttribute('aria-label', label);
+    this.viewButton.querySelector('use').setAttribute('href', `#i-${next}`);
+  }
+
+  setAddOpen(open) {
+    this.addButton.setAttribute('aria-expanded', String(open));
+  }
+
+  /** Commands that need a configured server are disabled until there is one. */
+  setConfigured(configured) {
+    for (const command of ['sync', 'open-karakeep']) {
+      this.menu.querySelector(`[data-command="${command}"]`).disabled = !configured;
+    }
+    this.addButton.disabled = !configured;
+  }
+}

@@ -93,7 +93,7 @@ test('loadPage asks the right endpoint with the right query for each scope', asy
   await bookmarks.loadPage({ kind: 'list', id: 'l 1/x' });
   await bookmarks.loadPage({ kind: 'tag', id: 't1' });
   assert.deepEqual(fetch.calls.map((c) => [c.method, c.path, c.query]), [
-    ['GET', '/bookmarks', { limit: '50' }],
+    ['GET', '/bookmarks', { archived: 'false', limit: '50' }],
     ['GET', '/bookmarks', { favourited: 'true', limit: '50', cursor: 'c9' }],
     ['GET', '/bookmarks', { archived: 'true', limit: '10' }],
     ['GET', '/lists/l%201%2Fx/bookmarks', { limit: '50' }],
@@ -269,6 +269,8 @@ test('syncAll walks 3 pages of 100 until nextCursor is null, then stops', async 
   assert.deepEqual(progress, [{ pages: 1, count: 2 }, { pages: 2, count: 3 }, { pages: 3, count: 4 }]);
   assert.deepEqual(backend.data.get(KEYS.scopes).all, ['a', 'b', 'c', 'd']);
   assert.deepEqual(Object.keys(backend.data.get(KEYS.bookmarks)), ['a', 'b', 'c', 'd']);
+  assert.equal(backend.data.get(KEYS.lastSync).count, 4);
+  assert.ok(!Number.isNaN(Date.parse(backend.data.get(KEYS.lastSync).at)));
   assert.deepEqual((await audits()).find((a) => a.event === 'bookmarks.sync-all'), {
     event: 'bookmarks.sync-all', level: 'info', count: 4, pages: 3,
   });
@@ -314,7 +316,8 @@ test('syncAll prunes deleted bookmarks, derives favourites, archived and tag sco
   const { bookmarks, backend } = setup(() => page(items));
   await bookmarks.syncAll();
   assert.deepEqual(backend.data.get(KEYS.scopes), {
-    all: ['a', 'b', 'c'], favourites: ['a'], archived: ['b'], 'tag:t-x': ['a', 'b'], 'tag:t-y': ['a'],
+    // "all" leaves archived bookmarks out, like the Karakeep web home
+    all: ['a', 'c'], favourites: ['a'], archived: ['b'], 'tag:t-x': ['a', 'b'], 'tag:t-y': ['a'],
   });
 
   await backend.set({ [KEYS.scopes]: { ...backend.data.get(KEYS.scopes), 'list:L1': ['a', 'c'] } });

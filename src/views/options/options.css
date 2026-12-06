@@ -1,0 +1,138 @@
+/* Options page: one column, sections 24 px apart. */
+
+.page {
+  box-sizing: border-box;
+  display: grid;
+  gap: 24px;
+  max-width: 664px;
+  padding: 16px;
+}
+
+.section {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+.section .title:not(:first-child) {
+  margin-top: 12px;
+}
+
+.field {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.field input[type="url"],
+.field select {
+  width: 100%;
+}
+
+.field legend {
+  padding: 0;
+  margin-bottom: 4px;
+}
+
+.hint {
+  margin: 0;
+  color: var(--text-2);
+}
+
+.key-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.key-row input {
+  flex: 1;
+}
+
+.choices {
+  display: flex;
+  gap: 16px;
+}
+
+.choices label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+input[type="radio"] {
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.inline > p {
+  margin: 0;
+}
+
+.inline-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.log-summary {
+  margin: 0;
+  color: var(--text-2);
+}
+
+.log-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.log-entry {
+  display: grid;
+  gap: 4px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.log-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.log-head time,
+.log-category {
+  color: var(--text-2);
+}
+
+.level-error {
+  color: var(--error);
+}
+
+.level-warn {
+  font-weight: 600;
+}
+
+.level-debug,
+.level-info {
+  color: var(--text-2);
+}
+
+.log-data {
+  margin: 0;
+  color: var(--text-2);
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

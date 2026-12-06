@@ -4,6 +4,7 @@
 
 import { KEYS } from '../core/store.js';
 import { isTransient } from './api-client.js';
+import { httpUrl } from '../core/url.js';
 
 export const PAGE_SIZE = 50;
 export const SYNC_PAGE_SIZE = 100;
@@ -15,7 +16,7 @@ export const scopeKey = (scope) =>
 
 function endpoint(scope) {
   switch (scope.kind) {
-    case 'all': return { path: '/bookmarks' };
+    case 'all': return { path: '/bookmarks', query: { archived: false } }; // like the Karakeep web home
     case 'favourites': return { path: '/bookmarks', query: { favourited: true } };
     case 'archived': return { path: '/bookmarks', query: { archived: true } };
     case 'list': return { path: `/lists/${encodeURIComponent(scope.id)}/bookmarks` };
@@ -40,6 +41,15 @@ export function slimBookmark(b) {
     archived: Boolean(b.archived),
     createdAt: b.createdAt,
   };
+}
+
+/**
+ * Where opening a bookmark goes: its own http(s) URL for links, Karakeep's preview page for notes and files.
+ * Null when there is nothing safe to open. `address` is the normalized server address from settings.
+ */
+export function openUrl(bookmark, address) {
+  if (bookmark.type === 'link') return httpUrl(bookmark.url);
+  return httpUrl(address) && `${address}/dashboard/preview/${encodeURIComponent(bookmark.id)}`;
 }
 
 const pendingItem = (item) => ({
@@ -171,7 +181,7 @@ export class BookmarkModel extends EventTarget {
 
       const all = [...byId.values()];
       const derived = {
-        all: all.map((b) => b.id),
+        all: all.filter((b) => !b.archived).map((b) => b.id),
         favourites: all.filter((b) => b.favourited).map((b) => b.id),
         archived: all.filter((b) => b.archived).map((b) => b.id),
       };
@@ -185,6 +195,7 @@ export class BookmarkModel extends EventTarget {
       this.#logger.audit('bookmarks.sync-all.failed', { error: err.name, pages, count: byId.size }, 'warn');
       throw err;
     }
+    await this.#store.set(KEYS.lastSync, { at: new Date().toISOString(), count: byId.size });
     this.#logger.audit('bookmarks.sync-all', { count: byId.size, pages });
     return { count: byId.size, pages };
   }

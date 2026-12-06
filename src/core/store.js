@@ -8,6 +8,7 @@ export const KEYS = Object.freeze({
   lists: 'lists',
   tags: 'tags',
   outbox: 'outbox', // { items, paused } — written only by the background page
+  lastSync: 'lastSync', // { at, count } of the last complete sync-all
 });
 
 /** @param {{get: Function, set: Function, remove: Function}} [backend] */

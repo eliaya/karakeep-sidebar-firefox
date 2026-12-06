@@ -1,0 +1,391 @@
+/* Sidebar layout: fixed header, scrolling main. Panel side margins 8 px, list rows padded 8 px. */
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.top {
+  flex: none;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 8px 4px;
+}
+
+.search {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.search .icon {
+  position: absolute;
+  left: 8px;
+  color: var(--text-2);
+  pointer-events: none;
+}
+
+.search input {
+  width: 100%;
+  padding-left: 28px;
+}
+
+/* Popover menu, placed under the "more" button by the toolbar view. */
+.menu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  min-width: 180px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: var(--shadow-menu);
+}
+
+.menu button {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  text-align: start;
+}
+
+.menu button:hover:not(:disabled) {
+  background: var(--surface);
+}
+
+.add-panel {
+  display: grid;
+  gap: 12px;
+  padding: 8px 8px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.add-manual {
+  display: grid;
+  gap: 8px;
+}
+
+.add-heading {
+  margin: 0;
+  color: var(--text-2);
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.scopes {
+  display: flex;
+  gap: 2px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.scopes button {
+  flex: none;
+  padding: 8px 8px 6px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 4px 4px 0 0;
+  background: none;
+  color: var(--text-2);
+  transition: background-color 120ms;
+}
+
+.scopes button:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.scopes button[aria-current="true"] {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+}
+
+/* No overflow scrolling here (it would clip focus rings); narrower padding fits the narrowest sidebar. */
+@media (max-width: 240px) {
+  .scopes button {
+    padding-inline: 4px;
+  }
+}
+
+.crumb {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.crumb-title {
+  margin: 0;
+  min-width: 0;
+  font-size: 1.133rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.status {
+  display: grid;
+  gap: 4px;
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-2);
+}
+
+.status-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+}
+
+.status-line .icon {
+  margin-top: 0.1em;
+}
+
+.status-line .link {
+  margin-inline-start: auto;
+  flex: none;
+}
+
+main {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 8px 12px;
+}
+
+/* List view: two lines per row, favicon + title, then domain and tags. */
+.items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  border-radius: 4px;
+  transition: background-color 120ms;
+}
+
+.list .item:hover {
+  background: var(--surface);
+}
+
+.item-link {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  column-gap: 8px;
+  padding: 8px;
+  border-radius: 4px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.item-link > .favicon,
+.item-link > .icon {
+  width: 16px;
+  height: 16px;
+  align-self: center;
+  color: var(--text-2);
+}
+
+.item-link > .item-title,
+.item-link > .item-meta {
+  grid-column: 2;
+}
+
+.item-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.item-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.item-meta > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.item-meta .domain {
+  flex: 0 1 auto;
+  max-width: 65%;
+}
+
+.item-meta .tags {
+  flex: 1 1 0;
+}
+
+.item-meta > .state {
+  flex: none;
+}
+
+.state {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.actions {
+  flex: none;
+  display: flex;
+  gap: 2px;
+  padding-inline-end: 4px;
+}
+
+/* Grid view: 16:10 thumbnails, up to two lines of title, no card frame. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 12px 4px;
+}
+
+.grid .item {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.tile-link {
+  display: grid;
+  gap: 4px;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.thumb {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text-2);
+}
+
+.thumb > img.cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumb > .favicon,
+.thumb > .icon {
+  width: 24px;
+  height: 24px;
+}
+
+.tile-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.tile-link:hover .tile-title {
+  text-decoration: underline;
+}
+
+.grid .actions {
+  padding: 0;
+}
+
+.tone-error.state {
+  color: var(--error);
+}
+
+/* Lists tree and tag list. */
+.picker,
+.picker ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.picker ul {
+  padding-inline-start: 16px;
+}
+
+.pick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  text-align: start;
+  transition: background-color 120ms;
+}
+
+.pick:hover {
+  background: var(--surface);
+}
+
+.pick-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pick-count {
+  margin-inline-start: auto;
+  color: var(--text-2);
+}
+
+.message {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 24px 8px;
+  color: var(--text-2);
+  text-align: center;
+}
+
+.message p {
+  margin: 0;
+}
+
+.message .title {
+  color: var(--text);
+}
+
+.sentinel {
+  height: 1px;
+}

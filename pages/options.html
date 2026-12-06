@@ -1,10 +1,100 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-Hant-TW">
 <head>
   <meta charset="utf-8">
-  <title>Sidebar for Karakeep settings</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sidebar for Karakeep 設定</title>
+  <link rel="stylesheet" href="../src/views/base.css">
+  <link rel="stylesheet" href="../src/views/options/options.css">
+  <script type="module" src="options.js"></script>
 </head>
 <body>
-  <p>Settings UI is not built yet.</p>
+  <svg class="sprite" aria-hidden="true">
+    <defs>
+      <symbol id="i-eye" viewBox="0 0 16 16"><path d="M1.5 8S3.9 3.5 8 3.5 14.5 8 14.5 8 12.1 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/></symbol>
+      <symbol id="i-eye-off" viewBox="0 0 16 16"><path d="M6.6 3.65A6.3 6.3 0 0 1 8 3.5c4.1 0 6.5 4.5 6.5 4.5a11 11 0 0 1-1.6 2.2M4.3 4.6C2.5 5.8 1.5 8 1.5 8S3.9 12.5 8 12.5a6.4 6.4 0 0 0 3.4-1M6.6 6.6a2 2 0 0 0 2.8 2.8M2.5 2.5l11 11"/></symbol>
+    </defs>
+  </svg>
+
+  <main class="page">
+    <form id="settings" class="section" novalidate>
+      <h2 class="title">連線</h2>
+      <div class="field">
+        <label for="address">伺服器網址</label>
+        <input id="address" name="address" type="url" placeholder="https://karakeep.example.com"
+               autocomplete="off" spellcheck="false" aria-describedby="address-hint">
+        <p class="hint" id="address-hint">Karakeep 的網址，不含 /api/v1。必須以 http:// 或 https:// 開頭。</p>
+        <p class="tone-error" data-error-for="address" hidden></p>
+      </div>
+      <div class="field">
+        <label for="api-key">API key</label>
+        <div class="key-row">
+          <input id="api-key" name="apiKey" type="password" autocomplete="off" spellcheck="false" aria-describedby="key-hint">
+          <button type="button" class="icon-button" data-action="reveal" aria-pressed="false" title="顯示 API key"
+                  aria-label="顯示 API key"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></button>
+        </div>
+        <p class="hint" id="key-hint">在 Karakeep 的 Settings &gt; API Keys 建立。API key 以明文存放在這台電腦的 Firefox 設定檔中。</p>
+      </div>
+      <div class="inline">
+        <button type="button" class="secondary" data-action="test">測試連線</button>
+        <p class="result" data-result="test" role="status"></p>
+      </div>
+
+      <h2 class="title">偏好</h2>
+      <fieldset class="field">
+        <legend>側邊欄預設檢視</legend>
+        <div class="choices">
+          <label><input type="radio" name="viewMode" value="list"> 列表</label>
+          <label><input type="radio" name="viewMode" value="grid"> 格狀</label>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label for="log-level">日誌層級</label>
+        <select id="log-level" name="logLevel">
+          <option value="info">一般：記錄 API 呼叫與操作</option>
+          <option value="debug">除錯：另外記錄快取與離線的細節</option>
+        </select>
+      </div>
+      <div class="inline">
+        <button type="submit" class="primary">儲存</button>
+        <p class="result" data-result="save" role="status"></p>
+      </div>
+    </form>
+
+    <section id="logs" class="section" aria-labelledby="logs-title">
+      <h2 class="title" id="logs-title">日誌</h2>
+      <p class="hint">日誌只存在這台電腦，最多保留 2,000 筆。匯出的 JSON 含有你開啟、新增與搜尋過的網址和關鍵字，分享前請先檢查。API key 不會寫入日誌。</p>
+      <div class="inline">
+        <label class="inline-field">層級
+          <select name="level">
+            <option value="">全部</option>
+            <option value="info">資訊以上</option>
+            <option value="warn">警告以上</option>
+            <option value="error">僅錯誤</option>
+          </select>
+        </label>
+        <label class="inline-field">類別
+          <select name="category">
+            <option value="">全部</option>
+            <option value="debug">除錯</option>
+            <option value="audit">稽核</option>
+          </select>
+        </label>
+        <span class="spacer"></span>
+        <button type="button" class="secondary" data-action="export">匯出 JSON</button>
+        <button type="button" class="secondary" data-action="clear">清除日誌</button>
+      </div>
+      <div class="confirm inline" hidden>
+        <p>要清除所有日誌嗎？清除後無法復原。</p>
+        <button type="button" class="secondary" data-action="confirm-clear">清除</button>
+        <button type="button" class="quiet" data-action="cancel-clear">取消</button>
+      </div>
+      <p class="log-summary" role="status"></p>
+      <ol class="log-list"></ol>
+      <div>
+        <button type="button" class="secondary" data-action="more" hidden>顯示更多</button>
+      </div>
+    </section>
+  </main>
 </body>
 </html>
