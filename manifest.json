@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Sidebar for Karakeep",
+  "version": "0.1.0",
+  "description": "Unofficial. Browse, search and add bookmarks from your self-hosted Karakeep server in the Firefox sidebar.",
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "permissions": ["storage", "alarms", "tabs"],
+  "background": {
+    "scripts": ["src/background/background.js"],
+    "type": "module"
+  },
+  "sidebar_action": {
+    "default_title": "Sidebar for Karakeep",
+    "default_panel": "pages/sidebar.html",
+    "default_icon": "icons/icon.svg"
+  },
+  "options_ui": {
+    "page": "pages/options.html"
+  },
+  "commands": {
+    "_execute_sidebar_action": {
+      "suggested_key": { "default": "Alt+Shift+K" },
+      "description": "Open the Karakeep sidebar"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "sidebar-for-karakeep@el10t10",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  }
+}
