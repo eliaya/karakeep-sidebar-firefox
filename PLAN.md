@@ -1,6 +1,6 @@
 # Sidebar for Karakeep：Firefox 擴充套件計劃書
 
-日期：2026-12-06　狀態：v2，方案 B 已核准，待確認 design-system.md
+日期：2026-12-06　狀態：v2，方案 B、design-system.md、ID 與 MIT 授權皆已確認；MVP 已實作，待真實 Firefox 與伺服器實測
 
 ## 1. 目標
 
@@ -153,6 +153,5 @@ test/                      # node:test，測 core 與 models（以假的 fetch �
 
 ## 9. 需要使用者決定
 
-1. 是否核准方案 B 與 MIT 授權。
-2. 擴充套件 ID 與名稱。
-3. 提供一台測試用 Karakeep 伺服器網址與 API key，用於端對端測試。
+1. 標籤在書籤列中以 `#名稱` 純文字顯示（不用晶片），是否寫入 design-system.md。
+2. 提供一台測試用 Karakeep 伺服器網址與 API key，或由使用者自行依 README 實測。
