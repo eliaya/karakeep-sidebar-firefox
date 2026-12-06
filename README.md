@@ -1,0 +1,115 @@
+# Sidebar for Karakeep
+
+## 簡介
+
+Sidebar for Karakeep 是 Firefox 的側邊欄擴充套件（Manifest V3），透過 REST API 在側邊欄中瀏覽、搜尋與新增自架 Karakeep 伺服器上的書籤。
+
+- 本專案為非官方作品，與 Karakeep 專案無隸屬或背書關係，也可與官方擴充套件並存使用。官方擴充套件負責儲存網頁，本專案負責瀏覽。
+- 需要 Firefox 140 以上，以及一台可連線的 Karakeep 伺服器。
+- 無框架、無建置步驟，直接以原生 ES modules 執行。
+- 狀態：0.1.0。尚未上架 AMO，也尚未對真實伺服器完成端對端測試。
+
+## 功能
+
+- 範圍：全部、最愛、封存、清單、標籤。
+- 搜尋：連線時使用伺服器端搜尋；離線時在本機快取中比對標題、網址與標籤。
+- 顯示：List 與 Grid 兩種檢視，選擇會記在設定中。
+- 開啟書籤：點選在目前分頁開啟；中鍵或 Ctrl/Cmd+點選在新分頁開啟。文字與檔案類書籤會開啟 Karakeep 的預覽頁。
+- 新增書籤：加入目前分頁，或手動輸入網址。
+- 快捷鍵：Alt+Shift+K 開啟側邊欄，可在 `about:addons` 的「管理擴充套件快捷鍵」中自訂。
+- 離線可用：快取、待送佇列與自動補送，詳見「離線行為」。
+
+## 開發安裝
+
+1. 在 Firefox 開啟 `about:debugging`。
+2. 選擇「這個 Firefox」，按「載入暫時附加元件」，選取專案根目錄的 `manifest.json`。
+
+暫時附加元件會在 Firefox 重新啟動後移除，需要重新載入。也可以用 web-ext 啟動一個載入此擴充套件的 Firefox：
+
+```sh
+npx --yes web-ext@10.9.0 run
+```
+
+## 設定
+
+1. 開啟設定頁：在 `about:addons` 中找到本擴充套件並開啟其設定，或在側邊欄的更多選單選「開啟設定」。
+2. 填入伺服器網址。必須以 `http://` 或 `https://` 開頭，且為伺服器根網址（例如 `https://karakeep.example.com`），不要加上 `/api/v1`。
+3. 在 Karakeep 建立 API key：登入 Karakeep 網頁，進入「Settings > API Keys」建立一組，並複製金鑰。實際名稱可能依版本不同。
+4. 將金鑰貼到設定頁，按「測試連線」確認成功，再按「儲存」。
+
+本擴充套件不會替網址猜測通訊協定。猜 `http` 會讓 API key 以明文傳送；猜 `https` 則會讓純 http 的區網伺服器無法使用。因此請自行寫明。
+
+## 離線行為
+
+- 每次成功載入的書籤都會寫入本機快取。
+- 「同步全部供離線使用」會以每次 100 筆的方式下載所有書籤。
+- 離線時，側邊欄顯示快取內容，搜尋改在本機進行。
+- 離線時新增的書籤進入待送佇列，並標示「待同步」。連線恢復時、側邊欄開啟時，以及每 5 分鐘，背景頁會自動補送。
+- 重複送出是安全的：伺服器遇到已存在的網址，會回傳既有書籤，不會產生重複。
+- 補送失敗時的處理：
+  - 400：標示「同步失敗」並保留，可重試或刪除。
+  - 401：暫停補送，直到 API key 更換。
+  - 429 或 5xx：稍後重試，間隔逐次加長。
+
+## 日誌與隱私
+
+- 除錯日誌：每次 API 呼叫的請求編號、方法、路徑與查詢參數、狀態碼、耗時、回應大小與錯誤類別。
+- 稽核日誌：變更設定、開啟與新增書籤、同步，以及清除與匯出日誌。
+- 日誌只存在本機的 `storage.local`，上限 2,000 筆，超過時捨棄最舊的。
+- API key 與 `Authorization` 標頭不會被記錄，由 logger 統一遮蔽。
+- 設定頁的「日誌」區塊可依層級與類別篩選、匯出 JSON 或清除。
+- 匯出的 JSON 含有你開啟或新增過的網址與搜尋字詞，分享前請先檢查。
+- API key 以明文存放在 `storage.local`，與官方擴充套件相同。能讀取你 Firefox 設定檔的人，就能讀到金鑰。
+- 本擴充套件只與你自己的 Karakeep 伺服器通訊。顯示縮圖時，瀏覽器另會向書籤所指的圖片與 favicon 主機取圖。
+
+## 權限說明
+
+- `storage`：儲存設定、快取、待送佇列與日誌。
+- `alarms`：每 5 分鐘補送一次待送佇列。
+- `tabs`：讀取目前分頁的網址與標題（用於「加入目前分頁」），以及在分頁中開啟書籤。
+
+不申請任何主機權限，請求能成功是因為 Karakeep 伺服器的 CORS 允許這些請求。
+
+擴充套件頁面使用自訂 CSP：`script-src 'self'; object-src 'self'`。Firefox MV3 的預設 CSP 含有 `upgrade-insecure-requests`，會把 http 請求升級為 https，使純 http 的區網伺服器無法連線，所以這裡不含該指令。
+
+## 正式安裝（簽章）
+
+一般版 Firefox 只能安裝已簽章的 XPI。自用時以「不公開上架」頻道簽章：
+
+1. 到 addons.mozilla.org 的 Developer Hub，開啟「API 金鑰」頁面，取得 JWT issuer 與 JWT secret。
+2. 在專案根目錄執行：
+
+```sh
+npx --yes web-ext@10.9.0 sign --channel unlisted \
+  --api-key "$WEB_EXT_API_KEY" --api-secret "$WEB_EXT_API_SECRET"
+```
+
+簽章後的 XPI 會放在 `web-ext-artifacts/`，再用 Firefox 的「從檔案安裝附加元件」安裝。
+
+注意：`manifest.json` 中的 `data_collection_permissions` 宣告為 `none`。若要上架 AMO，請先對照 Extension Workshop 的說明重新確認，因為資料雖然只送到你自己的伺服器，仍可能需要宣告 `bookmarksInfo` 或 `searchTerms`。
+
+## 開發
+
+```sh
+node --test
+npx --yes web-ext@10.9.0 lint --source-dir .
+```
+
+測試只用 Node 內建的 `node:test`，沒有任何相依套件。
+
+目錄分層：
+
+- `src/core/`：日誌、`storage.local` 包裝、訊息型別、網址檢查，與 DOM 無關。
+- `src/models/`：資料與商業規則（API 用戶端、設定、書籤、清單與標籤、離線佇列）。
+- `src/views/`：只負責 DOM，透過事件回報使用者操作。
+- `src/controllers/`：接收 view 事件、呼叫 model、更新 view。
+- `src/background/`：alarm 補送、恢復連線補送、訊息處理。
+- `pages/`：側邊欄與設定頁的 HTML，以及只負責組裝 model、view、controller 的入口腳本。
+
+依賴規則：view 不 import model；model 不 import view 或 controller，model 的變更以 `EventTarget` 通知 controller。
+
+## 授權
+
+MIT，詳見 `LICENSE`。
+
+Karakeep 的名稱屬於其專案。本專案不使用 Karakeep 的 Logo。
