@@ -309,6 +309,8 @@ export class SidebarController {
     if (offline === this.#offline) return;
     this.#offline = offline;
     this.#refreshStatus();
+    // The server answered again. The browser stayed online, so no 'online' event will flush the queue.
+    if (!offline) this.#send(MSG.FLUSH_OUTBOX).catch(() => {});
   }
 
   #showError(err) {
