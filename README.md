@@ -1,137 +1,139 @@
 # Sidebar for Karakeep
 
-## 簡介
+English | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md)
 
-Sidebar for Karakeep 是 Firefox 的側邊欄擴充套件（Manifest V3），透過 REST API 在側邊欄中瀏覽、搜尋與新增自架 Karakeep 伺服器上的書籤。
+## Introduction
 
-- 本專案為非官方作品，與 Karakeep 專案無隸屬或背書關係，也可與官方擴充套件並存使用。官方擴充套件負責儲存網頁，本專案負責瀏覽。
-- 需要 Firefox 140 以上，以及一台可連線的 Karakeep 伺服器。
-- 無框架、無建置步驟，直接以原生 ES modules 執行。
-- 狀態：0.2.1。已對 Karakeep 0.36.0 完成端對端測試；尚未上架 AMO。
+Sidebar for Karakeep is a Firefox sidebar extension (Manifest V3). It uses the REST API to browse, search and add bookmarks on your self-hosted Karakeep server from the sidebar.
 
-## 功能
+- This is an unofficial project, not affiliated with or endorsed by the Karakeep project. It can be used alongside the official extension: the official extension saves web pages, this one browses them.
+- Requires Firefox 140 or later and a reachable Karakeep server.
+- No framework and no build step: it runs as native ES modules.
+- Status: 0.2.1. Tested end to end against Karakeep 0.36.0. Not yet listed on AMO.
 
-- 範圍：全部、最愛、封存、清單、標籤。
-- 搜尋：連線時使用伺服器端搜尋；離線時在本機快取中比對標題、網址與標籤。
-- 顯示：List 與 Grid 兩種檢視，選擇會記在設定中。
-- 開啟書籤：點選在目前分頁開啟；中鍵、Ctrl+點選（macOS 為 Cmd+點選）在新分頁開啟。文字與檔案類書籤會開啟 Karakeep 的預覽頁。
-- 新增書籤：加入目前分頁，或手動輸入網址。
-- 快捷鍵：Alt+Shift+K 開啟側邊欄，可在 `about:addons` 的「管理擴充套件快捷鍵」中自訂。
-- 離線可用：快取、待送佇列與自動補送，詳見「離線行為」。
+## Features
 
-## 介面語言
+- Scopes: All, Favorites, Archived, Lists, Tags.
+- Search: server-side search while online; offline, it matches titles, URLs and tags in the local cache.
+- Display: List and Grid views. Your choice is remembered in the settings.
+- Opening bookmarks: a click opens the bookmark in the current tab; middle-click or Ctrl+click (Cmd+click on macOS) opens it in a new tab. Text and file bookmarks open Karakeep's preview page.
+- Adding bookmarks: add the current tab, or type a URL by hand.
+- Shortcuts: Alt+Shift+K opens the sidebar. You can change it under "Manage Extension Shortcuts" in `about:addons`.
+- Works offline: cache, pending queue and automatic resend. See "Offline behavior".
 
-介面語言跟隨 Firefox 的介面語言，擴充套件內沒有語言選項。目前內建英文（`en`，預設）、繁體中文（`zh_TW`）、簡體中文（`zh_CN`）與日文（`ja`）；其他語言的 Firefox 會顯示英文。日期與時間也依 Firefox 的介面語言格式化。
+## Interface language
 
-新增一種語言：
+The interface follows Firefox's interface language; the extension has no language option. It currently ships English (`en`, the default), Traditional Chinese (`zh_TW`), Simplified Chinese (`zh_CN`) and Japanese (`ja`). Firefox in any other language shows English. Dates and times are also formatted according to Firefox's interface language.
 
-1. 把 `_locales/en` 複製為 `_locales/<語言代碼>`（資料夾名稱用底線，例如 `ko`、`pt_BR`），翻譯 `messages.json` 裡每一則的 `message`。
-2. 保留 `$1`、`$2` 等代換符號，且與英文版一致；訊息裡不要用其他 `$`。
-3. 執行 `node --test`。測試會檢查各語言的鍵相同、代換符號一致，以及程式與頁面用到的鍵都存在。
+To add a language:
 
-所有介面文字都在 `_locales/`；`src/` 與 `pages/` 只放鍵，由 `src/core/i18n.js` 的 `t()` 與頁面上的 `data-i18n` 屬性取得文字。
+1. Copy `_locales/en` to `_locales/<language code>` (use an underscore in the folder name, for example `ko` or `pt_BR`) and translate the `message` of every entry in `messages.json`.
+2. Keep placeholders such as `$1` and `$2`, identical to the English version. Do not use any other `$` in a message.
+3. Run `node --test`. The tests check that every locale has the same keys and the same placeholders, and that every key used by the code and the pages exists.
 
-## 開發安裝
+All interface text lives in `_locales/`. `src/` and `pages/` contain only keys; text is looked up through `t()` in `src/core/i18n.js` and the `data-i18n` attribute in the pages.
 
-1. 在 Firefox 開啟 `about:debugging`。
-2. 選擇「這個 Firefox」，按「載入暫時附加元件」，選取專案根目錄的 `manifest.json`。
+## Development install
 
-暫時附加元件會在 Firefox 重新啟動後移除，需要重新載入。也可以用 web-ext 啟動一個載入此擴充套件的 Firefox：
+1. Open `about:debugging` in Firefox.
+2. Select "This Firefox", click "Load Temporary Add-on…", and choose `manifest.json` in the project root.
+
+A temporary add-on is removed when Firefox restarts, so you have to load it again. You can also use web-ext to start a Firefox with this extension loaded:
 
 ```sh
 npx --yes web-ext@10.9.0 run
 ```
 
-## 設定
+## Setup
 
-1. 開啟設定頁：在 `about:addons` 中找到本擴充套件並開啟其設定，或在側邊欄的更多選單選「開啟設定」。
-2. 填入伺服器網址。必須以 `http://` 或 `https://` 開頭，且為伺服器根網址（例如 `https://karakeep.example.com`），不要加上 `/api/v1`。
-3. 在 Karakeep 建立 API key：登入 Karakeep 網頁，進入「Settings > API Keys」建立一組，並複製金鑰。實際名稱可能依版本不同。
-4. 將金鑰貼到設定頁，按「測試連線」確認成功，再按「儲存」。
+1. Open the settings page: find the extension in `about:addons` and open its settings, or choose "Open settings" from the sidebar's More menu.
+2. Enter the server address. It must start with `http://` or `https://` and be the server's root URL (for example `https://karakeep.example.com`). Do not add `/api/v1`.
+3. Create an API key in Karakeep: sign in to the Karakeep web app, go to "Settings > API Keys", create one and copy the key. The exact names may differ between versions.
+4. Paste the key into the settings page, click "Test connection" to confirm it works, then click "Save".
 
-本擴充套件不會替網址猜測通訊協定。猜 `http` 會讓 API key 以明文傳送；猜 `https` 則會讓純 http 的區網伺服器無法使用。因此請自行寫明。
+The extension does not guess the protocol for an address. Guessing `http` would send the API key in plain text; guessing `https` would break plain-http servers on a local network. So please state it yourself.
 
-## 用 Ctrl/Cmd+D 儲存目前網頁
+## Saving the current page with Ctrl/Cmd+D
 
-1. 預設快捷鍵是 Ctrl+D（macOS 為 Cmd+D），但 Firefox 內建的「加入書籤」快捷鍵優先，必須先清除它，擴充套件的快捷鍵才會生效。
-2. 開啟 `about:keyboard`，在「書籤」（Bookmarks）分類找到「將目前分頁加入書籤…」（Bookmark Current Tab…），清除它的按鍵。
-3. 若仍無效，到 `about:addons`，按齒輪選「管理擴充套件快捷鍵」，把「Save the current page to Karakeep」（繁體中文介面顯示為「儲存目前網頁到 Karakeep」）設為 Ctrl/Cmd+D。
-4. 不想動內建快捷鍵時，可以略過第 2 步，把擴充套件的快捷鍵改設為其他組合。
-5. 結果以系統通知顯示（已儲存、已有這個書籤、設定有誤或失敗）。離線時會排入待送佇列，連線恢復後自動補送。
+1. The default shortcut is Ctrl+D (Cmd+D on macOS), but Firefox's built-in "Bookmark Current Tab…" shortcut takes priority. You have to clear it before the extension's shortcut works.
+2. Open `about:keyboard`, find "Bookmark Current Tab…" in the Bookmarks group, and clear its key.
+3. If it still does not work, go to `about:addons`, click the gear and choose "Manage Extension Shortcuts", then set "Save the current page to Karakeep" to Ctrl/Cmd+D.
+4. If you would rather not touch the built-in shortcut, skip step 2 and give the extension's shortcut a different combination.
+5. The result is shown as a system notification (saved, already bookmarked, a configuration problem, or a failure). When offline, the page goes into the pending queue and is sent automatically when the connection returns.
 
-## 離線行為
+## Offline behavior
 
-- 每次成功載入的書籤都會寫入本機快取。
-- 「同步全部供離線使用」會以每次 100 筆的方式下載所有書籤。
-- 離線時，側邊欄顯示快取內容，搜尋改在本機進行。
-- 離線時新增的書籤進入待送佇列，並標示「待同步」。連線恢復時、側邊欄開啟時，以及每 5 分鐘，背景頁會自動補送。
-- 重複送出是安全的：伺服器遇到已存在的網址，會回傳既有書籤，不會產生重複。
-- 補送失敗時的處理：
-  - 400：標示「同步失敗」並保留，可重試或刪除。
-  - 401：暫停補送，直到 API key 更換。
-  - 429 或 5xx：稍後重試，間隔逐次加長。
+- Every successful load of bookmarks is written to the local cache.
+- "Sync all for offline use" downloads all bookmarks, 100 at a time.
+- While offline, the sidebar shows the cached content and search runs locally.
+- Bookmarks added while offline go into the pending queue and are marked "Waiting to sync". The background page resends them automatically when the connection returns, when the sidebar opens, and every 5 minutes.
+- Sending the same bookmark twice is safe: if the URL already exists, the server returns the existing bookmark and creates no duplicate.
+- When a resend fails:
+  - 400: marked "Sync failed" and kept, so you can retry or delete it.
+  - 401: resending is paused until the API key is replaced.
+  - 429 or 5xx: retried later, with increasing intervals.
 
-## 日誌與隱私
+## Logs and privacy
 
-- 除錯日誌：每次 API 呼叫的請求編號、方法、路徑與查詢參數、狀態碼、耗時、回應大小與錯誤類別。
-- 稽核日誌：變更設定、開啟與新增書籤、同步，以及清除與匯出日誌。
-- 日誌只存在本機的 `storage.local`，上限 2,000 筆，超過時捨棄最舊的。
-- API key 與 `Authorization` 標頭不會被記錄，由 logger 統一遮蔽。
-- 設定頁的「日誌」區塊可依層級與類別篩選、匯出 JSON 或清除。
-- 匯出的 JSON 含有你開啟或新增過的網址與搜尋字詞，分享前請先檢查。
-- API key 以明文存放在 `storage.local`，與官方擴充套件相同。能讀取你 Firefox 設定檔的人，就能讀到金鑰。
-- 本擴充套件只與你自己的 Karakeep 伺服器通訊。顯示縮圖時，瀏覽器另會向書籤所指的圖片與 favicon 主機取圖。
-- 完整的資料傳送與儲存說明見 [PRIVACY.md](PRIVACY.md)。
+- Debug log: for each API call, the request ID, method, path and query parameters, status code, duration, response size and error category.
+- Audit log: settings changes, opening and adding bookmarks, syncs, and clearing and exporting the log.
+- Logs are kept only in the local `storage.local`, up to 2,000 entries; the oldest are dropped when the limit is exceeded.
+- The API key and the `Authorization` header are never logged; the logger masks them in one place.
+- The "Logs" section of the settings page lets you filter by level and category, export JSON, or clear the log.
+- The exported JSON contains the URLs you opened or added and your search terms. Check it before sharing.
+- The API key is stored in plain text in `storage.local`, the same as the official extension. Anyone who can read your Firefox profile can read the key.
+- The extension talks only to your own Karakeep server. To show thumbnails, the browser also fetches images and favicons from the hosts the bookmarks point to.
+- For the full description of what is sent and stored, see [PRIVACY.md](PRIVACY.md).
 
-## 權限說明
+## Permissions
 
-- `storage`：儲存設定、快取、待送佇列與日誌。
-- `alarms`：每 5 分鐘補送一次待送佇列。
-- `tabs`：讀取目前分頁的網址與標題（用於「加入目前分頁」），以及在分頁中開啟書籤。
-- `notifications`：用快捷鍵儲存網頁後，以系統通知顯示結果。
+- `storage`: stores the settings, cache, pending queue and logs.
+- `alarms`: resends the pending queue every 5 minutes.
+- `tabs`: reads the URL and title of the current tab (for "Add current tab") and opens bookmarks in tabs.
+- `notifications`: shows the result as a system notification after saving a page with the shortcut.
 
-不申請任何主機權限，請求能成功是因為 Karakeep 伺服器的 CORS 允許這些請求。
+No host permissions are requested. Requests succeed because the Karakeep server's CORS allows them.
 
-擴充套件頁面使用自訂 CSP：`script-src 'self'; object-src 'self'`。Firefox MV3 的預設 CSP 含有 `upgrade-insecure-requests`，會把 http 請求升級為 https，使純 http 的區網伺服器無法連線，所以這裡不含該指令。
+Extension pages use a custom CSP: `script-src 'self'; object-src 'self'`. Firefox MV3's default CSP contains `upgrade-insecure-requests`, which upgrades http requests to https and would make plain-http servers on a local network unreachable, so that directive is left out here.
 
-## 正式安裝（簽章）
+## Permanent install (signing)
 
-一般版 Firefox 只能安裝已簽章的 XPI。自用時以「不公開上架」頻道簽章：
+Regular Firefox can install only signed XPIs. For personal use, sign with the "unlisted" channel:
 
-1. 到 addons.mozilla.org 的 Developer Hub，開啟「API 金鑰」頁面，取得 JWT issuer 與 JWT secret。
-2. 在專案根目錄執行：
+1. On addons.mozilla.org, open the Developer Hub "API keys" page and get a JWT issuer and a JWT secret.
+2. Run this in the project root:
 
 ```sh
 npx --yes web-ext@10.9.0 sign --channel unlisted \
   --api-key "$WEB_EXT_API_KEY" --api-secret "$WEB_EXT_API_SECRET"
 ```
 
-簽章後的 XPI 會放在 `web-ext-artifacts/`，再用 Firefox 的「從檔案安裝附加元件」安裝。
+The signed XPI is written to `web-ext-artifacts/`; install it with Firefox's "Install Add-on From File".
 
-`manifest.json` 的 `data_collection_permissions` 宣告為 `browsingActivity` 與 `authenticationInfo`：儲存網頁時會把網址和標題，以及每次請求的 API key，送往你設定的 Karakeep 伺服器。
+`data_collection_permissions` in `manifest.json` is declared as `browsingActivity` and `authenticationInfo`: when you save a page, its URL and title, and the API key with every request, are sent to the Karakeep server you configured.
 
-## 開發
+## Development
 
 ```sh
 node --test
 npx --yes web-ext@10.9.0 lint --source-dir .
 ```
 
-測試只用 Node 內建的 `node:test`，沒有任何相依套件。
+The tests use only Node's built-in `node:test`, with no dependencies.
 
-目錄分層：
+Directory layers:
 
-- `src/core/`：日誌、`storage.local` 包裝、訊息型別、網址檢查，與 DOM 無關。
-- `src/models/`：資料與商業規則（API 用戶端、設定、書籤、清單與標籤、離線佇列）。
-- `src/views/`：只負責 DOM，透過事件回報使用者操作。
-- `src/controllers/`：接收 view 事件、呼叫 model、更新 view。
-- `src/background/`：alarm 補送、恢復連線補送、訊息處理。
-- `pages/`：側邊欄與設定頁的 HTML，以及只負責組裝 model、view、controller 的入口腳本。
+- `src/core/`: logging, the `storage.local` wrapper, message types and URL checks. Independent of the DOM.
+- `src/models/`: data and business rules (API client, settings, bookmarks, lists and tags, offline queue).
+- `src/views/`: DOM only; user actions are reported through events.
+- `src/controllers/`: receive view events, call models, update views.
+- `src/background/`: alarm resend, resend on reconnect, message handling.
+- `pages/`: the HTML of the sidebar and settings pages, and the entry scripts that only wire up the model, view and controller.
 
-依賴規則：view 不 import model；model 不 import view 或 controller，model 的變更以 `EventTarget` 通知 controller。
+Dependency rules: a view does not import a model; a model does not import a view or a controller, and model changes are announced to controllers through `EventTarget`.
 
-## 授權
+## License
 
-MIT，詳見 `LICENSE`。
+MIT; see `LICENSE`.
 
-Karakeep 的名稱屬於其專案。本專案不使用 Karakeep 的 Logo。
+The name Karakeep belongs to its project. This project does not use Karakeep's logo.
