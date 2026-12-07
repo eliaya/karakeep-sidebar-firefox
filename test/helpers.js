@@ -49,6 +49,7 @@ export function fakeFetch(handler) {
       headers: init.headers ?? {},
       body: init.body ? JSON.parse(init.body) : undefined,
       signal: init.signal,
+      cache: init.cache,
     };
     calls.push(call);
     return handler(call);

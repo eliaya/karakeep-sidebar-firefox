@@ -87,7 +87,11 @@ export function createApiClient({ getConfig, fetch: fetchFn = (...args) => globa
       let res;
       let text;
       try {
-        res = await fetchFn(url, { method, headers, body: body === undefined ? undefined : JSON.stringify(body), signal: controller.signal });
+        // no-store: with Firefox's "Work Offline" the HTTP cache would answer with stale lists that look online.
+        // The model keeps its own offline cache.
+        res = await fetchFn(url, {
+          method, headers, body: body === undefined ? undefined : JSON.stringify(body), signal: controller.signal, cache: 'no-store',
+        });
         text = await res.text();
       } catch (err) {
         if (controller.signal.aborted) throw new TimeoutError(`No response within ${timeoutMs} ms`, { requestId });

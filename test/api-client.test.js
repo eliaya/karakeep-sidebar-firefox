@@ -39,6 +39,12 @@ test('request builds /api/v1 URL with Bearer auth, drops empty query values, ret
   assert.equal(call.headers.Authorization, `Bearer ${API_KEY}`);
 });
 
+test('request bypasses the HTTP cache, so offline mode cannot serve a stale list as fresh', async () => {
+  const { api, fetch } = setup(() => json(200, {}));
+  await api.request('GET', '/bookmarks');
+  assert.equal(fetch.calls[0].cache, 'no-store');
+});
+
 test('401 with a text/plain body is UnauthorizedError, not a parse error', async () => {
   const { api } = setup(() => text(401, 'Unauthorized'));
   await assert.rejects(api.request('GET', '/users/me'), (e) => e instanceof UnauthorizedError && e.status === 401);
