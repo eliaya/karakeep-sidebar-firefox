@@ -5,6 +5,8 @@
 import { createStore, KEYS } from '../core/store.js';
 import { createLogger } from '../core/logger.js';
 import { MSG } from '../core/messages.js';
+import { httpUrl } from '../core/url.js';
+import { saveMessage } from '../core/save-feedback.js';
 import { createApiClient } from '../models/api-client.js';
 import { SettingsModel } from '../models/settings-model.js';
 import { OutboxModel } from '../models/outbox-model.js';
@@ -24,6 +26,29 @@ const bookmarks = new BookmarkModel({ api, store, logger, outbox });
 const safely = (promise, event) => promise.catch((error) => logger.error(event, { error }));
 const flush = () => safely(outbox.flush(), 'background.flush.failed');
 
+/** Saves the shortcut's tab (or the active one) and reports the outcome in a notification. add() audits the save. */
+async function saveCurrentTab(tab) {
+  tab ??= (await browser.tabs.query({ active: true, currentWindow: true }))[0];
+  const url = httpUrl(tab?.url);
+  let result;
+  let error;
+  if (url) {
+    try {
+      result = await bookmarks.add({ url, title: tab.title });
+    } catch (err) {
+      error = err;
+    }
+  } else {
+    logger.audit('command.save-current-tab.rejected', { url: tab?.url ?? null }, 'warn');
+  }
+  await browser.notifications.create({
+    type: 'basic',
+    iconUrl: browser.runtime.getURL('icons/icon.svg'),
+    title: 'Sidebar for Karakeep',
+    message: saveMessage({ url, result, error }),
+  });
+}
+
 const handlers = {
   [MSG.FLUSH_OUTBOX]: () => outbox.flush(),
   [MSG.SYNC_ALL]: () => bookmarks.syncAll(),
@@ -37,6 +62,10 @@ const handlers = {
 
 browser.alarms.onAlarm.addListener((alarm) => {
   if (alarm.name === FLUSH_ALARM) flush();
+});
+
+browser.commands.onCommand.addListener((command, tab) => {
+  if (command === 'save-current-tab') safely(saveCurrentTab(tab), 'background.save-current-tab.failed');
 });
 
 browser.runtime.onMessage.addListener((msg, sender) => {

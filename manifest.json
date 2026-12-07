@@ -7,7 +7,7 @@
     "48": "icons/icon.svg",
     "96": "icons/icon.svg"
   },
-  "permissions": ["storage", "alarms", "tabs"],
+  "permissions": ["storage", "alarms", "tabs", "notifications"],
   "background": {
     "scripts": ["src/background/background.js"],
     "type": "module"
@@ -24,6 +24,10 @@
     "_execute_sidebar_action": {
       "suggested_key": { "default": "Alt+Shift+K" },
       "description": "Open the Karakeep sidebar"
+    },
+    "save-current-tab": {
+      "suggested_key": { "default": "Ctrl+D" },
+      "description": "Save the current page to Karakeep"
     }
   },
   "content_security_policy": {
