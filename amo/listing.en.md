@@ -18,7 +18,7 @@ Keep your Karakeep bookmarks one click away in the Firefox sidebar.
 
 * Browse your bookmarks by scope: All, Favorites, Archived, Lists and Tags.
 * Search from the sidebar. While online, the search runs on your Karakeep server. While offline, it searches the local cache by title, address and tag.
-* Open bookmarks with a click. Middle-click or Ctrl/Cmd+click opens a new tab.
+* Open bookmarks with a click. Middle-click, Ctrl+click (Cmd+click on macOS) opens a new tab.
 * List and grid views. Your choice is remembered.
 * Lists (including smart lists) and tags, as in Karakeep.
 * Add the current tab, or type an address by hand.
