@@ -13,9 +13,9 @@
 | Support site | https://github.com/eliaya/karakeep-sidebar-firefox/issues |
 | Homepage | https://github.com/eliaya/karakeep-sidebar-firefox |
 | Privacy policy | paste `amo/privacy-policy.md` (below the line) |
-| Notes to Reviewer | paste `amo/reviewer-notes.md`, and fill in the test server and API key placeholder |
+| Notes to Reviewer | paste `amo/reviewer-notes.md`, and type the test server and API key into this AMO field only (never into the repository) |
 | Icon | `amo/icons/icon-64.png` (AMO asks for 32x32 and 64x64; 128x128 also provided) |
-| Screenshots | still to do: 1280x800 (or 1.6:1), browser window with the sidebar open |
+| Screenshots | `screenshots/amo-1-list-light.png` to `amo-5-list-dark.png`, 1280x800 (kept out of git; upload from the local working copy) |
 | Platform | Firefox desktop only. Do not tick Firefox for Android (no sidebar there). |
 | Source code | not needed: no build step, nothing minified |
 
@@ -23,15 +23,20 @@ Category source: the AMO categories API, https://addons.mozilla.org/api/v5/addon
 
 ## Steps
 
-Already done by development: manifest data collection declaration, PRIVACY.md, version 0.2.1, test and lint, listing texts in four languages, PNG icons, reviewer notes.
+Done:
+
+* Manifest data collection declaration, PRIVACY.md, version 0.2.1, test and lint, listing texts in four languages, PNG icons, reviewer notes.
+* End-to-end test against a local Karakeep 0.36.0 server (plain http). It found two bugs, both fixed with regression tests: the outbox did not flush when the server answered again, and the HTTP cache served a stale bookmark list.
+* Five 1280x800 screenshots (see Screenshots above).
+* Package `dist/sidebar_for_karakeep-0.2.1.zip` (from `npm run -s build`), released on GitHub as v0.2.1 (unsigned).
 
 Still open:
 
-1. End-to-end test against a real Karakeep server, and fix what it finds.
-2. Take 1280x800 screenshots (browser window plus sidebar) and add them to the listing.
-3. Prepare a test Karakeep server URL and API key for the reviewers (or leave the self-host instructions only) and replace the placeholder in the reviewer notes.
-4. Sign in to the AMO Developer Hub with your Firefox account and accept the Developer Agreement.
+1. Manual checks in a real Firefox window: Ctrl/Cmd+D after clearing the built-in key in `about:keyboard`, the save notification, an https Karakeep server.
+2. The owner prepares a test Karakeep server URL and API key for the reviewers. Enter them only in the "Notes to Reviewer" field on AMO, never in this repository; the placeholder in `amo/reviewer-notes.md` stays.
+3. Sign in to the AMO Developer Hub with your Firefox account and accept the Developer Agreement.
+4. Create the GitLab release v0.2.1 (needs the GitLab web UI or a token).
 5. Submit, one of two ways:
    * Web: Developer Hub > Submit a New Add-on > "On this site" > upload `dist/sidebar_for_karakeep-0.2.1.zip` (from `npm run -s build`), then paste the listing fields above for each language (add en, zh-TW, zh-CN, ja as locales of the listing).
-   * API: provide AMO API credentials (JWT issuer and secret) as environment variables, never in a file, and run `npx --yes web-ext@10.9.0 sign --channel=listed --source-dir . --api-key "$WEB_EXT_API_KEY" --api-secret "$WEB_EXT_API_SECRET"`. The listing text must then still be entered on the site.
+   * API: provide AMO API credentials (JWT issuer and secret) as environment variables, never in a file, and run `npx --yes web-ext@10.9.0 sign --channel=listed --source-dir . --api-key "$WEB_EXT_API_KEY" --api-secret "$WEB_EXT_API_SECRET"`. A first listed submission may also need `--amo-metadata <file.json>` with the listing fields; otherwise enter the listing text on the site.
 6. After review: fix anything the reviewers raise. When approved, publish the same version as a Release on GitHub and GitLab, attaching the AMO-signed XPI.
