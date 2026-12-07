@@ -23,7 +23,7 @@ Sidebar for Karakeep
 * 与 Karakeep 相同的列表（含智能列表）和标签。
 * 添加当前标签页，或手动输入网址。
 * 离线缓存与待发送队列：加载过的书签会缓存在本地。离线时保存的网页会进入队列并标记为“等待同步”，恢复联网后自动补发。重复发送是安全的，因为 Karakeep 会返回已有的书签。
-* 用 Ctrl+D（macOS 为 Cmd+D）保存当前网页。Firefox 内置的“将当前标签页加入书签…”（Bookmark Current Tab…）快捷键优先，要使用本扩展的快捷键，请打开 about:keyboard，在“书签”（Bookmarks）分类找到该项，清除它的按键。结果会以系统通知显示。
+* 用 Ctrl+D（macOS 为 Cmd+D）保存当前网页。Firefox 内置的“为当前标签页添加书签…”（Bookmark Current Tab…）快捷键优先，要使用本扩展的快捷键，请打开 about:keyboard，在“书签”（Bookmarks）分类找到该项，清除它的按键。结果会以系统通知显示。
 * 用 Alt+Shift+K 打开侧边栏。两个快捷键都可在 about:addons 的“管理扩展快捷键”中自定义。
 * 调试与审计日志，只保存在本地：记录 API 调用（方法、路径、状态码、耗时，绝不含 API key）和你的操作，可在设置页筛选、导出 JSON 或清除。
 * 界面语言跟随 Firefox：英文、繁体中文、简体中文和日文。
