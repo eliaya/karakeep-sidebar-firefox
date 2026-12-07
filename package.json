@@ -10,6 +10,6 @@
     "build": "npx --yes web-ext@10.9.0 build --source-dir . --artifacts-dir dist --overwrite-dest"
   },
   "webExt": {
-    "ignoreFiles": ["PLAN.md", "design-system.md", "package.json", "test", "screenshots", "dist"]
+    "ignoreFiles": ["*.md", "package.json", "test", "screenshots", "dist"]
   }
 }
