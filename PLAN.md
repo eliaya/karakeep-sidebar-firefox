@@ -155,3 +155,40 @@ test/                      # node:test，測 core 與 models（以假的 fetch �
 
 1. 標籤在書籤列中以 `#名稱` 純文字顯示（不用晶片），是否寫入 design-system.md。
 2. 提供一台測試用 Karakeep 伺服器網址與 API key，或由使用者自行依 README 實測。
+
+## 10. AMO（addons.mozilla.org）上架計劃（2026-12-07）
+
+依據：Extension Workshop 的 Add-on Policies、Firefox built-in data consent、Submitting an add-on、Source code submission、Create an appealing listing（mozilla/extension-workshop，2026-12-07 讀取）。
+
+### 10.1 上架前必須修正（目前會被擋或違反政策）
+
+| 項目 | 現況 | 要求與作法 |
+|---|---|---|
+| 資料收集宣告 | `data_collection_permissions.required: ["none"]` | 政策定義：資料離開瀏覽器即算傳輸，即使是送到使用者自己的伺服器。儲存網頁時會把目前分頁的網址和標題送到 Karakeep，屬於 `browsingActivity`；API key 以 Bearer 送出，可能屬於 `authenticationInfo`。建議改為 `["browsingActivity", "authenticationInfo"]`，並在 Notes for Reviewers 說明資料只送往使用者設定的伺服器。`searchTerms` 依定義是「輸入搜尋引擎或瀏覽器的搜尋字詞」，側邊欄搜尋框不屬於此類，暫不宣告。 |
+| 隱私權政策 | 沒有 | 有資料離開使用者裝置時必須提供。新增 `PRIVACY.md`，內容同時貼到 AMO 的 privacy policy 欄位。要點：只送往使用者設定的 Karakeep 伺服器，不送給開發者或第三方；日誌只存本機；API key 以明文存在 `storage.local`。 |
+| 版本號 | 0.2.0 已發布 | 修改 manifest 後要升版，改為 0.2.1；AMO 不接受重複的版本號。 |
+| 端對端實測 | 未做 | 送審前以真實 Karakeep 伺服器實測（PLAN §8 步驟 5）。審查員可能實際操作；Notes for Reviewers 要提供可用的測試伺服器與 API key，或說明如何自架。 |
+
+### 10.2 商店頁素材
+
+| 素材 | 要求 | 現況 |
+|---|---|---|
+| 名稱 | 不含「Firefox」即不受該命名規則限制；第三方商標以「for Karakeep」並註明非官方 | 「Sidebar for Karakeep」，說明已寫 Unofficial |
+| 摘要 | 250 字元以內 | 待寫（en、zh-TW、zh-CN、ja） |
+| 說明 | 不限長度，支援有限的 Markdown；必須寫明傳送哪些資料（No Surprises） | 待寫，四種語言 |
+| 圖示 | 上傳 32×32 與 64×64 的 PNG 或 JPEG | 只有 SVG，待輸出 PNG |
+| 截圖 | 建議 1280×800（或 1.6:1） | 現有截圖只有側邊欄寬度，待重拍：瀏覽器視窗搭配側邊欄 |
+| 分類 | 最多兩個，一個足夠就不要選兩個 | 待選 |
+| 授權、支援網站 | 授權 MIT；支援網站指向 GitHub issues | 待填 |
+| 原始碼 | 未壓縮、未打包時不必另附原始碼 | 本專案無建置步驟，不需要 |
+| 相容平台 | Firefox for Android 沒有側邊欄 | 上傳時只勾 Firefox（桌面版） |
+
+### 10.3 分工與順序
+
+1. **使用者**：決定資料收集宣告，並提供測試伺服器與 API key。
+2. **開發**：修改 manifest、新增 `PRIVACY.md`、升版 0.2.1，跑測試與 lint。
+3. **開發**：端對端實測，修正發現的問題。
+4. **開發**：準備商店頁素材，包括四種語言的摘要與說明、PNG 圖示、1280×800 截圖、審查員說明。
+5. **使用者**：登入 AMO 開發者帳號（Firefox 帳號），同意 Developer Agreement。
+6. **送審**：二擇一：使用者在 AMO 網頁上傳 zip 並貼上素材；或使用者提供 AMO API 金鑰（JWT issuer 與 secret，以環境變數提供，不寫入檔案），由開發端以 `web-ext sign --channel=listed` 送出。
+7. **審查後**：依審查意見修正；通過後在 GitHub 與 GitLab 發布同版本 Release，附上 AMO 簽章後的 XPI。
