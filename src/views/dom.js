@@ -1,5 +1,7 @@
 // DOM building without innerHTML: server data only ever lands in text nodes and vetted attributes.
 
+import { t, uiLanguage } from '../core/i18n.js';
+
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
 /**
@@ -15,6 +17,22 @@ export function h(tag, props = {}, ...children) {
   }
   el.append(...children.flat().filter((c) => c != null && c !== false));
   return el;
+}
+
+/**
+ * Fills a page's static text from the message catalog: data-i18n="key" sets the text, and
+ * data-i18n-attr="placeholder:key;aria-label:key" sets attributes. Also sets <html lang>. Call once, before rendering.
+ * data-i18n replaces all children, so put it only on elements that hold nothing but text.
+ */
+export function localize(root = document) {
+  for (const el of root.querySelectorAll('[data-i18n]')) el.textContent = t(el.getAttribute('data-i18n'));
+  for (const el of root.querySelectorAll('[data-i18n-attr]')) {
+    for (const pair of el.getAttribute('data-i18n-attr').split(';')) {
+      const [attr, key] = pair.split(':');
+      el.setAttribute(attr.trim(), t(key.trim()));
+    }
+  }
+  if (root.documentElement) root.documentElement.lang = uiLanguage();
 }
 
 /** A 16 px icon from the page's SVG sprite (#i-name). */

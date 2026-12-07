@@ -2,6 +2,7 @@
 // Events: 'search' (raw text), 'toggle-add', 'toggle-view', 'command' ('sync' | 'options' | 'open-karakeep').
 
 import { emit } from '../dom.js';
+import { t } from '../../core/i18n.js';
 
 export class Toolbar extends EventTarget {
   constructor(root, menu) {
@@ -43,7 +44,7 @@ export class Toolbar extends EventTarget {
 
   setViewMode(mode) {
     const next = mode === 'grid' ? 'list' : 'grid';
-    const label = next === 'grid' ? '切換為格狀檢視' : '切換為列表檢視';
+    const label = next === 'grid' ? t('sidebarSwitchToGrid') : t('sidebarSwitchToList');
     this.viewButton.title = label;
     this.viewButton.setAttribute('aria-label', label);
     this.viewButton.querySelector('use').setAttribute('href', `#i-${next}`);

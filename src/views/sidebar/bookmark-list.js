@@ -4,18 +4,19 @@
 
 import { h, icon, image, emit } from '../dom.js';
 import { httpUrl, hostOf } from '../../core/url.js';
+import { t } from '../../core/i18n.js';
 
-const TYPE_LABEL = { text: '筆記', asset: '檔案' };
+const typeLabel = (type) => ({ text: t('sidebarTypeNote'), asset: t('sidebarTypeFile') })[type];
 
-const titleOf = (b) => b.title || b.url || '（無標題）';
+const titleOf = (b) => b.title || b.url || t('sidebarUntitled');
 const fallbackIcon = (b) => () => icon(b.type === 'link' ? 'page' : 'note');
 const favicon = (b) => image(httpUrl(b.favicon), 'favicon', fallbackIcon(b));
 
 function stateLabel(b) {
   if (!b.pending) return null;
   return b.failed
-    ? h('span', { class: 'state tone-error' }, icon('alert'), '同步失敗')
-    : h('span', { class: 'state' }, icon('clock'), '待同步');
+    ? h('span', { class: 'state tone-error' }, icon('alert'), t('sidebarStateFailed'))
+    : h('span', { class: 'state' }, icon('clock'), t('sidebarStatePending'));
 }
 
 export class BookmarkList extends EventTarget {
@@ -91,8 +92,8 @@ export class BookmarkList extends EventTarget {
   }
 
   #row(b) {
-    const where = hostOf(b.url) || TYPE_LABEL[b.type] || '';
-    const tags = b.tags.map((t) => `#${t.name}`).join(' ');
+    const where = hostOf(b.url) || typeLabel(b.type) || '';
+    const tags = b.tags.map((tag) => `#${tag.name}`).join(' ');
     return h(b.href ? 'a' : 'div', { class: 'item-link', href: b.href, title: [titleOf(b), b.url].filter(Boolean).join('\n') },
       favicon(b),
       h('span', { class: 'item-title' }, titleOf(b)),
@@ -110,9 +111,9 @@ export class BookmarkList extends EventTarget {
 
   #actions(b) {
     const button = (name, label, event) => h('button', {
-      type: 'button', class: 'icon-button', title: label, 'aria-label': `${label}：${titleOf(b)}`,
+      type: 'button', class: 'icon-button', title: label, 'aria-label': t('sidebarActionOnBookmark', [label, titleOf(b)]),
       onclick: () => emit(this, event, b.clientId),
     }, icon(name));
-    return h('span', { class: 'actions' }, button('retry', '重試', 'retry'), button('delete', '刪除', 'remove'));
+    return h('span', { class: 'actions' }, button('retry', t('commonRetry'), 'retry'), button('delete', t('sidebarDelete'), 'remove'));
   }
 }

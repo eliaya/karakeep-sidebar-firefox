@@ -1,4 +1,5 @@
 // The DOM-free parts of the UI layer: URL vetting, debounce, navigation state, status lines, wording.
+import './helpers.js'; // installs the browser.i18n double
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { httpUrl, hostOf } from '../src/core/url.js';

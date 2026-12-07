@@ -2,9 +2,8 @@
 
 import { KEYS } from '../core/store.js';
 import { debounce } from '../core/debounce.js';
+import { t } from '../core/i18n.js';
 import { errorText } from '../views/text.js';
-
-const ADDRESS_HINT = '請輸入以 http:// 或 https:// 開頭的完整網址。';
 
 export class OptionsController {
   /** @param {{browser, logger, settings, views: {form, logs}}} deps */
@@ -26,7 +25,7 @@ export class OptionsController {
     this.browser.storage.onChanged.addListener((changes, area) => {
       if (area !== 'local') return;
       if (changes[KEYS.logs]) refreshSoon(); // only the key name; the arrays are large
-      // The sidebar's List/Grid button saves viewMode; keep the radio current so 儲存 does not undo it.
+      // The sidebar's List/Grid button saves viewMode; keep the radio current so saving here does not undo it.
       const viewMode = changes[KEYS.settings]?.newValue?.viewMode;
       if (viewMode) form.setViewMode(viewMode);
     });
@@ -40,9 +39,9 @@ export class OptionsController {
     form.setBusy('save', true);
     try {
       form.fill(await this.settings.save(values)); // shows the normalized address
-      form.showResult('save', { text: '已儲存。' });
+      form.showResult('save', { text: t('optionsSaved') });
     } catch (err) {
-      if (err.name === 'ConfigError') form.setError('address', ADDRESS_HINT);
+      if (err.name === 'ConfigError') form.setError('address', t('optionsAddressInvalid'));
       else form.showResult('save', { tone: 'error', text: errorText(err) });
     } finally {
       form.setBusy('save', false);
@@ -51,15 +50,15 @@ export class OptionsController {
 
   async #test({ address, apiKey }) {
     const { form } = this.views;
-    form.showResult('test', { text: '正在連線……' });
+    form.showResult('test', { text: t('optionsTesting') });
     form.setBusy('test', true);
     try {
       const { user } = await this.settings.testConnection({ address, apiKey });
-      form.showResult('test', { text: user.name ? `連線成功，登入身分：${user.name}` : '連線成功。' });
+      form.showResult('test', { text: user.name ? t('optionsTestOkNamed', String(user.name)) : t('optionsTestOk') });
     } catch (err) {
       let text = errorText(err);
-      if (err.name === 'UnauthorizedError') text = 'API key 無效，請確認後再試。';
-      if (err.name === 'ConfigError') text = `請先填入伺服器網址與 API key。${ADDRESS_HINT}`;
+      if (err.name === 'UnauthorizedError') text = t('optionsTestUnauthorized');
+      if (err.name === 'ConfigError') text = t('optionsTestNeedsConfig');
       form.showResult('test', { tone: 'error', text });
     } finally {
       form.setBusy('test', false);

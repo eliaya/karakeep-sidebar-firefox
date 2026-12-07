@@ -5,13 +5,13 @@ import { KEYS } from '../core/store.js';
 import { MSG } from '../core/messages.js';
 import { debounce } from '../core/debounce.js';
 import { httpUrl } from '../core/url.js';
+import { t } from '../core/i18n.js';
 import { openUrl } from '../models/bookmark-model.js';
 import { statusLines } from '../views/sidebar/status-bar.js';
 import { errorText } from '../views/text.js';
 import { initialNav, navigate, screenOf, currentTab } from './sidebar-state.js';
 
 const SEARCH_DELAY_MS = 300;
-const SETTINGS_ACTION = { label: '開啟設定', command: 'options' };
 
 export class SidebarController {
   #nav = initialNav;
@@ -97,18 +97,22 @@ export class SidebarController {
     nav.setCurrent(currentTab(this.#nav));
     nav.setCrumb(screen === 'bookmarks' ? this.#nav.crumb : null);
     if (!this.#configured) {
-      list.message({ title: '尚未連線到 Karakeep', text: '請先在設定中填入伺服器網址與 API key。', action: SETTINGS_ACTION });
+      list.message({
+        title: t('sidebarNotConnectedTitle'), text: t('sidebarNotConnectedText'),
+        action: { label: t('commonOpenSettings'), command: 'options' },
+      });
       return;
     }
-    const slow = setTimeout(() => gen === this.#gen && list.message({ text: '載入中……' }), 300);
+    const slow = setTimeout(() => gen === this.#gen && list.message({ text: t('sidebarLoading') }), 300);
     try {
       if (screen === 'picker') await this.#loadPicker(gen);
       else await this.#loadFirst(gen);
     } catch (err) {
       if (gen !== this.#gen) return;
       this.#showError(err); // the status bar says why and offers the fix
-      const what = screen !== 'picker' ? '書籤' : this.#nav.picking === 'lists' ? '清單' : '標籤';
-      list.message({ text: `無法載入${what}。` });
+      const failed = screen !== 'picker' ? t('sidebarLoadFailedBookmarks')
+        : this.#nav.picking === 'lists' ? t('sidebarLoadFailedLists') : t('sidebarLoadFailedTags');
+      list.message({ text: failed });
     } finally {
       clearTimeout(slow);
     }
@@ -123,9 +127,9 @@ export class SidebarController {
     if (res.items.length) {
       this.views.list.show(this.#decorate(res.items), { mode: this.#settings.viewMode, hasMore: Boolean(res.nextCursor) });
     } else if (query) {
-      this.views.list.message({ text: `${res.offline ? '離線中，快取裡' : ''}找不到符合「${query}」的書籤。` });
+      this.views.list.message({ text: res.offline ? t('sidebarNoMatchOffline', query) : t('sidebarNoMatch', query) });
     } else {
-      this.views.list.message({ text: res.offline ? '離線中，這個範圍沒有快取的書籤。' : '這裡還沒有書籤。' });
+      this.views.list.message({ text: res.offline ? t('sidebarEmptyOffline') : t('sidebarEmpty') });
     }
   }
 
@@ -140,8 +144,10 @@ export class SidebarController {
       else this.views.picker.showTags(res.tags);
       return;
     }
-    const what = lists ? '清單' : '標籤';
-    this.views.list.message({ text: res.offline ? `離線中，沒有快取的${what}。` : `還沒有任何${what}。` });
+    const empty = lists
+      ? (res.offline ? t('sidebarNoListsOffline') : t('sidebarNoLists'))
+      : (res.offline ? t('sidebarNoTagsOffline') : t('sidebarNoTags'));
+    this.views.list.message({ text: empty });
   }
 
   async #loadMore() {
@@ -201,7 +207,7 @@ export class SidebarController {
   async #addCurrentTab() {
     const [tab] = await this.browser.tabs.query({ active: true, currentWindow: true });
     if (!httpUrl(tab?.url)) {
-      this.views.addForm.showResult({ tone: 'error', text: '目前分頁不是網頁，只能加入 http 或 https 網址。' });
+      this.views.addForm.showResult({ tone: 'error', text: t('sidebarAddNotWeb') });
       return;
     }
     await this.#add({ url: tab.url, title: tab.title });
@@ -210,11 +216,11 @@ export class SidebarController {
   async #add({ url, title }, onDone) {
     const { addForm } = this.views;
     addForm.setBusy(true);
-    addForm.showResult({ text: '正在新增……' });
+    addForm.showResult({ text: t('sidebarAdding') });
     try {
       const result = await this.#send(MSG.ADD_BOOKMARK, { url, title });
-      let text = '已排入離線佇列，恢復連線後會自動送出。';
-      if (result.state === 'sent') text = result.created ? '已新增。' : '這個網址已在 Karakeep 中。';
+      let text = t('sidebarAddQueued');
+      if (result.state === 'sent') text = result.created ? t('sidebarAddDone') : t('sidebarAddExists');
       addForm.showResult({ text });
       onDone?.();
       if (result.state === 'sent' && screenOf(this.#nav) === 'bookmarks' && this.#nav.scope.kind === 'all') this.#reload();
@@ -250,11 +256,11 @@ export class SidebarController {
 
   async #syncAll() {
     this.#error = null;
-    this.#notice = '正在下載全部書籤……';
+    this.#notice = t('sidebarSyncing');
     this.#refreshStatus();
     try {
       const { count } = await this.#send(MSG.SYNC_ALL);
-      this.#notice = `已下載 ${count} 筆書籤，離線時也能瀏覽與搜尋。`;
+      this.#notice = t('sidebarSynced', String(count));
       this.#refreshStatus();
       this.#reload();
     } catch (err) {

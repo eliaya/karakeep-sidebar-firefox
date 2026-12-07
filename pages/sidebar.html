@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-Hant-TW">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sidebar for Karakeep</title>
+  <title data-i18n="manifestName"></title>
   <link rel="stylesheet" href="../src/views/base.css">
   <link rel="stylesheet" href="../src/views/sidebar/sidebar.css">
   <script type="module" src="sidebar.js"></script>
@@ -32,48 +32,48 @@
     <div class="toolbar" id="toolbar">
       <label class="search">
         <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-        <input type="search" name="q" placeholder="搜尋書籤" aria-label="搜尋書籤" autocomplete="off" spellcheck="false">
+        <input type="search" name="q" autocomplete="off" spellcheck="false" data-i18n-attr="placeholder:sidebarSearch;aria-label:sidebarSearch">
       </label>
       <button type="button" class="icon-button" data-action="add" aria-expanded="false" aria-controls="add-panel"
-              title="新增書籤" aria-label="新增書籤"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
-      <button type="button" class="icon-button" data-action="view" title="切換為格狀檢視" aria-label="切換為格狀檢視"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></button>
+              data-i18n-attr="title:sidebarAddBookmark;aria-label:sidebarAddBookmark"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+      <button type="button" class="icon-button" data-action="view" data-i18n-attr="title:sidebarSwitchToGrid;aria-label:sidebarSwitchToGrid"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></button>
       <button type="button" class="icon-button" data-action="menu" popovertarget="menu"
-              title="更多" aria-label="更多"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></button>
+              data-i18n-attr="title:sidebarMore;aria-label:sidebarMore"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></button>
     </div>
 
     <div id="menu" class="menu" popover>
-      <button type="button" data-command="sync">同步全部供離線使用</button>
-      <button type="button" data-command="options">開啟設定</button>
-      <button type="button" data-command="open-karakeep">在 Karakeep 開啟</button>
+      <button type="button" data-command="sync" data-i18n="sidebarMenuSync"></button>
+      <button type="button" data-command="options" data-i18n="commonOpenSettings"></button>
+      <button type="button" data-command="open-karakeep" data-i18n="sidebarMenuOpenKarakeep"></button>
     </div>
 
-    <section id="add-panel" class="add-panel" aria-label="新增書籤" hidden>
-      <button type="button" class="primary" data-action="add-current">加入目前分頁</button>
+    <section id="add-panel" class="add-panel" data-i18n-attr="aria-label:sidebarAddBookmark" hidden>
+      <button type="button" class="primary" data-action="add-current" data-i18n="sidebarAddCurrent"></button>
       <form class="add-manual">
-        <p class="add-heading">或手動輸入</p>
-        <label class="field">網址
+        <p class="add-heading" data-i18n="sidebarAddManualHeading"></p>
+        <label class="field"><span data-i18n="sidebarAddUrlLabel"></span>
           <input name="url" type="url" required placeholder="https://" autocomplete="off" spellcheck="false">
         </label>
-        <label class="field">標題（選填）
+        <label class="field"><span data-i18n="sidebarAddTitleLabel"></span>
           <input name="title" type="text" autocomplete="off">
         </label>
         <div class="buttons">
-          <button type="submit" class="secondary">新增</button>
-          <button type="button" class="quiet" data-action="cancel">關閉</button>
+          <button type="submit" class="secondary" data-i18n="sidebarAddSubmit"></button>
+          <button type="button" class="quiet" data-action="cancel" data-i18n="commonClose"></button>
         </div>
       </form>
       <p class="result" role="status"></p>
     </section>
 
-    <nav class="scopes" aria-label="書籤範圍">
-      <button type="button" data-scope="all">全部</button>
-      <button type="button" data-scope="favourites">最愛</button>
-      <button type="button" data-scope="archived">封存</button>
-      <button type="button" data-scope="lists">清單</button>
-      <button type="button" data-scope="tags">標籤</button>
+    <nav class="scopes" data-i18n-attr="aria-label:sidebarScopesLabel">
+      <button type="button" data-scope="all" data-i18n="sidebarScopeAll"></button>
+      <button type="button" data-scope="favourites" data-i18n="sidebarScopeFavourites"></button>
+      <button type="button" data-scope="archived" data-i18n="sidebarScopeArchived"></button>
+      <button type="button" data-scope="lists" data-i18n="sidebarScopeLists"></button>
+      <button type="button" data-scope="tags" data-i18n="sidebarScopeTags"></button>
     </nav>
     <div class="crumb" hidden>
-      <button type="button" class="icon-button" data-action="back" title="返回" aria-label="返回"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
+      <button type="button" class="icon-button" data-action="back" data-i18n-attr="title:sidebarBack;aria-label:sidebarBack"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
       <h1 class="crumb-title"></h1>
     </div>
 

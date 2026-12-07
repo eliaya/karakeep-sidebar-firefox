@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Sidebar for Karakeep",
+  "name": "__MSG_manifestName__",
+  "default_locale": "en",
   "version": "0.1.0",
-  "description": "Unofficial. Browse, search and add bookmarks from your self-hosted Karakeep server in the Firefox sidebar.",
+  "description": "__MSG_manifestDescription__",
   "icons": {
     "48": "icons/icon.svg",
     "96": "icons/icon.svg"
@@ -13,7 +14,7 @@
     "type": "module"
   },
   "sidebar_action": {
-    "default_title": "Sidebar for Karakeep",
+    "default_title": "__MSG_manifestName__",
     "default_panel": "pages/sidebar.html",
     "default_icon": "icons/icon.svg"
   },
@@ -23,11 +24,11 @@
   "commands": {
     "_execute_sidebar_action": {
       "suggested_key": { "default": "Alt+Shift+K" },
-      "description": "Open the Karakeep sidebar"
+      "description": "__MSG_manifestCommandOpenSidebar__"
     },
     "save-current-tab": {
       "suggested_key": { "default": "Ctrl+D" },
-      "description": "Save the current page to Karakeep"
+      "description": "__MSG_manifestCommandSaveTab__"
     }
   },
   "content_security_policy": {

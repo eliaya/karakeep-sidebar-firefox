@@ -2,6 +2,7 @@
 // Events: 'test' and 'save', both with the current form values.
 
 import { emit } from '../dom.js';
+import { t } from '../../core/i18n.js';
 
 export class SettingsForm extends EventTarget {
   constructor(form) {
@@ -61,7 +62,7 @@ export class SettingsForm extends EventTarget {
   }
 
   #setRevealed(show) {
-    const label = show ? '隱藏 API key' : '顯示 API key';
+    const label = show ? t('optionsHideKey') : t('optionsShowKey');
     this.key.type = show ? 'text' : 'password';
     this.reveal.setAttribute('aria-pressed', String(show));
     this.reveal.title = label;

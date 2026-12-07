@@ -1,0 +1,502 @@
+{
+  "manifestName": {
+    "message": "Sidebar for Karakeep",
+    "description": "Extension name, also the sidebar title. Keep the product name as it is."
+  },
+  "manifestDescription": {
+    "message": "非官方。在 Firefox 側邊欄瀏覽、搜尋並新增自架 Karakeep 伺服器上的書籤。",
+    "description": "Extension description shown in about:addons. At most 132 characters."
+  },
+  "manifestCommandOpenSidebar": {
+    "message": "開啟 Karakeep 側邊欄",
+    "description": "Label of the keyboard shortcut that opens the sidebar, shown in about:addons."
+  },
+  "manifestCommandSaveTab": {
+    "message": "儲存目前網頁到 Karakeep",
+    "description": "Label of the keyboard shortcut that saves the current page, shown in about:addons."
+  },
+  "commonOpenSettings": {
+    "message": "開啟設定",
+    "description": "Button or menu item that opens the extension settings page."
+  },
+  "commonRetry": {
+    "message": "重試",
+    "description": "Button that tries again."
+  },
+  "commonClose": {
+    "message": "關閉",
+    "description": "Button that closes a panel."
+  },
+  "commonCancel": {
+    "message": "取消",
+    "description": "Button that dismisses a confirmation."
+  },
+  "errorUnauthorized": {
+    "message": "API key 無效或已失效，請到設定頁更新。",
+    "description": "Shown when the server answers 401."
+  },
+  "errorRateLimited": {
+    "message": "伺服器暫時拒絕過多的請求，請稍後再試。",
+    "description": "Shown when the server answers 429."
+  },
+  "errorConfig": {
+    "message": "尚未設定伺服器網址或 API key。",
+    "description": "Shown when the settings are empty."
+  },
+  "errorNetwork": {
+    "message": "無法連線到伺服器，請確認網址與網路連線。",
+    "description": "Shown when the request fails before any answer."
+  },
+  "errorTimeout": {
+    "message": "伺服器沒有回應，請稍後再試。",
+    "description": "Shown when the request times out."
+  },
+  "errorHttp": {
+    "message": "伺服器回應錯誤（HTTP $1）。",
+    "description": "$1 is the HTTP status code, for example 503."
+  },
+  "errorNotKarakeep": {
+    "message": "伺服器的回應不是 Karakeep API，請確認伺服器網址。",
+    "description": "Shown when the address answers with something that is not the Karakeep API."
+  },
+  "errorInvalidUrl": {
+    "message": "網址格式不正確，只能加入 http 或 https 網址。",
+    "description": "Shown when a typed bookmark address is rejected."
+  },
+  "errorUnexpected": {
+    "message": "發生未預期的錯誤，詳細內容已寫入日誌。",
+    "description": "Fallback for errors without a specific message."
+  },
+  "saveCannotSave": {
+    "message": "此頁面無法儲存到 Karakeep",
+    "description": "Notification after the save shortcut on a page that is not http or https."
+  },
+  "saveNeedsConfig": {
+    "message": "請先在設定頁設定伺服器網址與 API key",
+    "description": "Notification after the save shortcut when the extension is not set up."
+  },
+  "saveUnauthorized": {
+    "message": "API key 無效，請到設定頁更新",
+    "description": "Notification after the save shortcut when the server rejects the key."
+  },
+  "saveFailed": {
+    "message": "儲存失敗：$1",
+    "description": "Notification after a failed save. $1 is a short reason from the error."
+  },
+  "saveUnknownError": {
+    "message": "未知錯誤",
+    "description": "Reason used in the failed-save notification when the error has no message."
+  },
+  "saveQueued": {
+    "message": "離線中，已排入佇列，恢復連線後自動同步",
+    "description": "Notification when the page was queued for later because there is no connection."
+  },
+  "saveExists": {
+    "message": "Karakeep 已有這個書籤",
+    "description": "Notification when the bookmark already exists on the server."
+  },
+  "saveDone": {
+    "message": "已儲存到 Karakeep",
+    "description": "Notification after a successful save."
+  },
+  "sidebarSearch": {
+    "message": "搜尋書籤",
+    "description": "Placeholder and accessible name of the search box."
+  },
+  "sidebarAddBookmark": {
+    "message": "新增書籤",
+    "description": "Tooltip and accessible name of the add button, and the name of the add panel."
+  },
+  "sidebarSwitchToGrid": {
+    "message": "切換為格狀檢視",
+    "description": "Tooltip of the view button while the list view is shown."
+  },
+  "sidebarSwitchToList": {
+    "message": "切換為列表檢視",
+    "description": "Tooltip of the view button while the grid view is shown."
+  },
+  "sidebarMore": {
+    "message": "更多",
+    "description": "Tooltip of the button that opens the menu."
+  },
+  "sidebarMenuSync": {
+    "message": "同步全部供離線使用",
+    "description": "Menu item that downloads every bookmark for offline use."
+  },
+  "sidebarMenuOpenKarakeep": {
+    "message": "在 Karakeep 開啟",
+    "description": "Menu item that opens the Karakeep website in a tab."
+  },
+  "sidebarAddCurrent": {
+    "message": "加入目前分頁",
+    "description": "Button that saves the page of the active tab."
+  },
+  "sidebarAddManualHeading": {
+    "message": "或手動輸入",
+    "description": "Heading above the manual add form."
+  },
+  "sidebarAddUrlLabel": {
+    "message": "網址",
+    "description": "Label of the address field in the add form."
+  },
+  "sidebarAddTitleLabel": {
+    "message": "標題（選填）",
+    "description": "Label of the title field in the add form."
+  },
+  "sidebarAddSubmit": {
+    "message": "新增",
+    "description": "Submit button of the manual add form."
+  },
+  "sidebarAddNotWeb": {
+    "message": "目前分頁不是網頁，只能加入 http 或 https 網址。",
+    "description": "Shown when \"Add current tab\" is used on a tab such as about:blank."
+  },
+  "sidebarAdding": {
+    "message": "正在新增……",
+    "description": "Progress text while a bookmark is being added."
+  },
+  "sidebarAddQueued": {
+    "message": "已排入離線佇列，恢復連線後會自動送出。",
+    "description": "Result of adding a bookmark while offline."
+  },
+  "sidebarAddDone": {
+    "message": "已新增。",
+    "description": "Result of adding a bookmark."
+  },
+  "sidebarAddExists": {
+    "message": "這個網址已在 Karakeep 中。",
+    "description": "Result when the server already has the address."
+  },
+  "sidebarScopesLabel": {
+    "message": "書籤範圍",
+    "description": "Accessible name of the row of scope buttons."
+  },
+  "sidebarScopeAll": {
+    "message": "全部",
+    "description": "Scope button: every bookmark. Keep it short, the row is narrow."
+  },
+  "sidebarScopeFavourites": {
+    "message": "最愛",
+    "description": "Scope button: favorite bookmarks. Keep it short, the row is narrow."
+  },
+  "sidebarScopeArchived": {
+    "message": "封存",
+    "description": "Scope button: archived bookmarks. Keep it short, the row is narrow."
+  },
+  "sidebarScopeLists": {
+    "message": "清單",
+    "description": "Scope button: bookmark lists. Keep it short, the row is narrow."
+  },
+  "sidebarScopeTags": {
+    "message": "標籤",
+    "description": "Scope button: tags. Keep it short, the row is narrow."
+  },
+  "sidebarBack": {
+    "message": "返回",
+    "description": "Tooltip of the back button shown inside a list or tag."
+  },
+  "sidebarTypeNote": {
+    "message": "筆記",
+    "description": "Shown instead of a domain for a text bookmark."
+  },
+  "sidebarTypeFile": {
+    "message": "檔案",
+    "description": "Shown instead of a domain for a file bookmark."
+  },
+  "sidebarUntitled": {
+    "message": "（無標題）",
+    "description": "Title of a bookmark that has no title and no address."
+  },
+  "sidebarStateFailed": {
+    "message": "同步失敗",
+    "description": "Marker on a queued bookmark that the server rejected."
+  },
+  "sidebarStatePending": {
+    "message": "待同步",
+    "description": "Marker on a bookmark that is queued and not sent yet."
+  },
+  "sidebarDelete": {
+    "message": "刪除",
+    "description": "Button that removes a failed queued bookmark."
+  },
+  "sidebarActionOnBookmark": {
+    "message": "$1：$2",
+    "description": "Accessible name of a row button. $1 is the action (Retry or Delete), $2 is the bookmark title."
+  },
+  "sidebarSmartList": {
+    "message": "智慧清單",
+    "description": "Badge on a list that is filled by a search rule."
+  },
+  "sidebarTagCount": {
+    "message": "$1 筆",
+    "description": "Accessible name of the number next to a tag. $1 is the number of bookmarks."
+  },
+  "sidebarReconnect": {
+    "message": "重新連線",
+    "description": "Button in the offline line that tries to reach the server again."
+  },
+  "sidebarOffline": {
+    "message": "離線，顯示快取內容",
+    "description": "Status line while offline and there was never a full sync."
+  },
+  "sidebarOfflineSynced": {
+    "message": "離線，顯示快取內容（上次完整同步 $1）",
+    "description": "Status line while offline. $1 is the date and time of the last full sync."
+  },
+  "sidebarPending": {
+    "message": "$1 筆待同步",
+    "description": "Status line. $1 is the number of queued bookmarks."
+  },
+  "sidebarPendingPaused": {
+    "message": "$1 筆待同步，API key 被拒而暫停",
+    "description": "Status line. $1 is the number of queued bookmarks."
+  },
+  "sidebarFailed": {
+    "message": "$1 筆同步失敗，可在「全部」中重試或刪除",
+    "description": "Status line. $1 is the number of rejected bookmarks. “All” is the first scope button."
+  },
+  "sidebarNotConnectedTitle": {
+    "message": "尚未連線到 Karakeep",
+    "description": "Title of the message shown before the extension is set up."
+  },
+  "sidebarNotConnectedText": {
+    "message": "請先在設定中填入伺服器網址與 API key。",
+    "description": "Text of the message shown before the extension is set up."
+  },
+  "sidebarLoading": {
+    "message": "載入中……",
+    "description": "Shown when loading takes a moment."
+  },
+  "sidebarLoadFailedBookmarks": {
+    "message": "無法載入書籤。",
+    "description": "Shown when loading bookmarks fails."
+  },
+  "sidebarLoadFailedLists": {
+    "message": "無法載入清單。",
+    "description": "Shown when loading the lists fails."
+  },
+  "sidebarLoadFailedTags": {
+    "message": "無法載入標籤。",
+    "description": "Shown when loading the tags fails."
+  },
+  "sidebarNoMatch": {
+    "message": "找不到符合「$1」的書籤。",
+    "description": "Empty search result. $1 is the search text."
+  },
+  "sidebarNoMatchOffline": {
+    "message": "離線中，快取裡找不到符合「$1」的書籤。",
+    "description": "Empty search result while offline. $1 is the search text."
+  },
+  "sidebarEmpty": {
+    "message": "這裡還沒有書籤。",
+    "description": "Empty scope."
+  },
+  "sidebarEmptyOffline": {
+    "message": "離線中，這個範圍沒有快取的書籤。",
+    "description": "Empty scope while offline."
+  },
+  "sidebarNoLists": {
+    "message": "還沒有任何清單。",
+    "description": "Empty lists page."
+  },
+  "sidebarNoListsOffline": {
+    "message": "離線中，沒有快取的清單。",
+    "description": "Empty lists page while offline."
+  },
+  "sidebarNoTags": {
+    "message": "還沒有任何標籤。",
+    "description": "Empty tags page."
+  },
+  "sidebarNoTagsOffline": {
+    "message": "離線中，沒有快取的標籤。",
+    "description": "Empty tags page while offline."
+  },
+  "sidebarSyncing": {
+    "message": "正在下載全部書籤……",
+    "description": "Progress text of \"Sync all for offline use\"."
+  },
+  "sidebarSynced": {
+    "message": "已下載 $1 筆書籤，離線時也能瀏覽與搜尋。",
+    "description": "Result of \"Sync all for offline use\". $1 is the number of bookmarks."
+  },
+  "optionsTitle": {
+    "message": "Sidebar for Karakeep 設定",
+    "description": "Title of the settings page."
+  },
+  "optionsConnectionHeading": {
+    "message": "連線",
+    "description": "Section heading."
+  },
+  "optionsAddressLabel": {
+    "message": "伺服器網址",
+    "description": "Label of the server address field."
+  },
+  "optionsAddressHint": {
+    "message": "Karakeep 的網址，不含 /api/v1。必須以 http:// 或 https:// 開頭。",
+    "description": "Help text under the server address field."
+  },
+  "optionsAddressInvalid": {
+    "message": "請輸入以 http:// 或 https:// 開頭的完整網址。",
+    "description": "Error under the server address field."
+  },
+  "optionsApiKeyLabel": {
+    "message": "API key",
+    "description": "Label of the API key field. API key is a Karakeep term."
+  },
+  "optionsApiKeyHint": {
+    "message": "在 Karakeep 的 Settings > API Keys 建立。API key 以明文存放在這台電腦的 Firefox 設定檔中。",
+    "description": "Help text under the API key field. Settings > API Keys is the menu path in Karakeep."
+  },
+  "optionsShowKey": {
+    "message": "顯示 API key",
+    "description": "Tooltip and accessible name of the button that reveals the key."
+  },
+  "optionsHideKey": {
+    "message": "隱藏 API key",
+    "description": "Tooltip and accessible name of the button that hides the key."
+  },
+  "optionsTestButton": {
+    "message": "測試連線",
+    "description": "Button that checks the address and key."
+  },
+  "optionsTesting": {
+    "message": "正在連線……",
+    "description": "Progress text of the connection test."
+  },
+  "optionsTestOk": {
+    "message": "連線成功。",
+    "description": "Result of the connection test."
+  },
+  "optionsTestOkNamed": {
+    "message": "連線成功，登入身分：$1",
+    "description": "Result of the connection test. $1 is the Karakeep user name."
+  },
+  "optionsTestUnauthorized": {
+    "message": "API key 無效，請確認後再試。",
+    "description": "Result of the connection test when the server answers 401."
+  },
+  "optionsTestNeedsConfig": {
+    "message": "請先填入伺服器網址與 API key。請輸入以 http:// 或 https:// 開頭的完整網址。",
+    "description": "Result of the connection test when a field is empty or the address is malformed."
+  },
+  "optionsPreferencesHeading": {
+    "message": "偏好",
+    "description": "Section heading."
+  },
+  "optionsViewLegend": {
+    "message": "側邊欄預設檢視",
+    "description": "Legend of the List/Grid choice."
+  },
+  "optionsViewList": {
+    "message": "列表",
+    "description": "Radio button: list view."
+  },
+  "optionsViewGrid": {
+    "message": "格狀",
+    "description": "Radio button: grid view."
+  },
+  "optionsLogLevelLabel": {
+    "message": "日誌層級",
+    "description": "Label of the log level choice."
+  },
+  "optionsLogLevelInfo": {
+    "message": "一般：記錄 API 呼叫與操作",
+    "description": "Option of the log level choice."
+  },
+  "optionsLogLevelDebug": {
+    "message": "除錯：另外記錄快取與離線的細節",
+    "description": "Option of the log level choice."
+  },
+  "optionsSaveButton": {
+    "message": "儲存",
+    "description": "Button that saves the settings."
+  },
+  "optionsSaved": {
+    "message": "已儲存。",
+    "description": "Result of saving the settings."
+  },
+  "logHeading": {
+    "message": "日誌",
+    "description": "Section heading."
+  },
+  "logHint": {
+    "message": "日誌只存在這台電腦，最多保留 2,000 筆。匯出的 JSON 含有你開啟、新增與搜尋過的網址和關鍵字，分享前請先檢查。API key 不會寫入日誌。",
+    "description": "Privacy note above the log viewer."
+  },
+  "logFilterLevel": {
+    "message": "層級",
+    "description": "Label of the level filter."
+  },
+  "logFilterCategory": {
+    "message": "類別",
+    "description": "Label of the category filter."
+  },
+  "logFilterAll": {
+    "message": "全部",
+    "description": "Filter option that shows everything."
+  },
+  "logFilterInfo": {
+    "message": "資訊以上",
+    "description": "Level filter option."
+  },
+  "logFilterWarn": {
+    "message": "警告以上",
+    "description": "Level filter option."
+  },
+  "logFilterError": {
+    "message": "僅錯誤",
+    "description": "Level filter option."
+  },
+  "logCategoryDebug": {
+    "message": "除錯",
+    "description": "Category name: technical log of API calls and cache."
+  },
+  "logCategoryAudit": {
+    "message": "稽核",
+    "description": "Category name: record of what the user did."
+  },
+  "logLevelDebug": {
+    "message": "除錯",
+    "description": "Level shown on a log row."
+  },
+  "logLevelInfo": {
+    "message": "資訊",
+    "description": "Level shown on a log row."
+  },
+  "logLevelWarn": {
+    "message": "警告",
+    "description": "Level shown on a log row."
+  },
+  "logLevelError": {
+    "message": "錯誤",
+    "description": "Level shown on a log row."
+  },
+  "logExport": {
+    "message": "匯出 JSON",
+    "description": "Button that saves the log as a file."
+  },
+  "logClear": {
+    "message": "清除日誌",
+    "description": "Button that starts clearing the log."
+  },
+  "logClearConfirm": {
+    "message": "要清除所有日誌嗎？清除後無法復原。",
+    "description": "Question shown before the log is cleared."
+  },
+  "logClearConfirmButton": {
+    "message": "清除",
+    "description": "Button that confirms clearing the log."
+  },
+  "logShowMore": {
+    "message": "顯示更多",
+    "description": "Button that shows older log rows."
+  },
+  "logSummary": {
+    "message": "共 $1 筆，顯示最新的 $2 筆。",
+    "description": "Line above the log. $1 is the number of entries, $2 is how many are shown."
+  },
+  "logEmpty": {
+    "message": "沒有符合條件的日誌。",
+    "description": "Shown when the filter matches nothing."
+  }
+}

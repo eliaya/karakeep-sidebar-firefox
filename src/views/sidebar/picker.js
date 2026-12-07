@@ -1,6 +1,7 @@
-// The lists tree and the tag list shown after choosing 清單 or 標籤. Event: 'pick' {kind, id, name}.
+// The lists tree and the tag list shown after choosing the Lists or Tags scope. Event: 'pick' {kind, id, name}.
 
 import { h, emit } from '../dom.js';
+import { t } from '../../core/i18n.js';
 
 export class Picker extends EventTarget {
   constructor(container) {
@@ -14,7 +15,7 @@ export class Picker extends EventTarget {
       this.#button({ kind: 'list', id: list.id, name: list.name },
         h('span', { 'aria-hidden': 'true' }, list.icon || ''),
         h('span', { class: 'pick-name' }, list.name),
-        list.type === 'smart' && h('span', { class: 'pick-count' }, '智慧清單')),
+        list.type === 'smart' && h('span', { class: 'pick-count' }, t('sidebarSmartList'))),
       list.children.length > 0 && h('ul', {}, list.children.map(node)),
     );
     this.container.replaceChildren(h('ul', { class: 'picker' }, tree.map(node)));
@@ -25,7 +26,7 @@ export class Picker extends EventTarget {
     this.container.replaceChildren(h('ul', { class: 'picker' }, tags.map((tag) => h('li', {},
       this.#button({ kind: 'tag', id: tag.id, name: tag.name },
         h('span', { class: 'pick-name' }, tag.name),
-        h('span', { class: 'pick-count', 'aria-label': `${tag.numBookmarks} 筆` }, String(tag.numBookmarks))),
+        h('span', { class: 'pick-count', 'aria-label': t('sidebarTagCount', String(tag.numBookmarks)) }, String(tag.numBookmarks))),
     ))));
   }
 

@@ -1,0 +1,502 @@
+{
+  "manifestName": {
+    "message": "Sidebar for Karakeep",
+    "description": "Extension name, also the sidebar title. Keep the product name as it is."
+  },
+  "manifestDescription": {
+    "message": "Unofficial. Browse, search and add bookmarks from your self-hosted Karakeep server in the Firefox sidebar.",
+    "description": "Extension description shown in about:addons. At most 132 characters."
+  },
+  "manifestCommandOpenSidebar": {
+    "message": "Open the Karakeep sidebar",
+    "description": "Label of the keyboard shortcut that opens the sidebar, shown in about:addons."
+  },
+  "manifestCommandSaveTab": {
+    "message": "Save the current page to Karakeep",
+    "description": "Label of the keyboard shortcut that saves the current page, shown in about:addons."
+  },
+  "commonOpenSettings": {
+    "message": "Open settings",
+    "description": "Button or menu item that opens the extension settings page."
+  },
+  "commonRetry": {
+    "message": "Retry",
+    "description": "Button that tries again."
+  },
+  "commonClose": {
+    "message": "Close",
+    "description": "Button that closes a panel."
+  },
+  "commonCancel": {
+    "message": "Cancel",
+    "description": "Button that dismisses a confirmation."
+  },
+  "errorUnauthorized": {
+    "message": "The API key is invalid or has expired. Update it in the settings.",
+    "description": "Shown when the server answers 401."
+  },
+  "errorRateLimited": {
+    "message": "The server is temporarily refusing too many requests. Try again later.",
+    "description": "Shown when the server answers 429."
+  },
+  "errorConfig": {
+    "message": "The server address or API key is not set yet.",
+    "description": "Shown when the settings are empty."
+  },
+  "errorNetwork": {
+    "message": "Cannot reach the server. Check the address and your network connection.",
+    "description": "Shown when the request fails before any answer."
+  },
+  "errorTimeout": {
+    "message": "The server did not respond. Try again later.",
+    "description": "Shown when the request times out."
+  },
+  "errorHttp": {
+    "message": "The server returned an error (HTTP $1).",
+    "description": "$1 is the HTTP status code, for example 503."
+  },
+  "errorNotKarakeep": {
+    "message": "The server's response is not from the Karakeep API. Check the server address.",
+    "description": "Shown when the address answers with something that is not the Karakeep API."
+  },
+  "errorInvalidUrl": {
+    "message": "The address is not valid. Only http or https addresses can be added.",
+    "description": "Shown when a typed bookmark address is rejected."
+  },
+  "errorUnexpected": {
+    "message": "An unexpected error occurred. The details were written to the log.",
+    "description": "Fallback for errors without a specific message."
+  },
+  "saveCannotSave": {
+    "message": "This page cannot be saved to Karakeep",
+    "description": "Notification after the save shortcut on a page that is not http or https."
+  },
+  "saveNeedsConfig": {
+    "message": "Set the server address and API key in the settings first",
+    "description": "Notification after the save shortcut when the extension is not set up."
+  },
+  "saveUnauthorized": {
+    "message": "The API key is invalid. Update it in the settings",
+    "description": "Notification after the save shortcut when the server rejects the key."
+  },
+  "saveFailed": {
+    "message": "Could not save: $1",
+    "description": "Notification after a failed save. $1 is a short reason from the error."
+  },
+  "saveUnknownError": {
+    "message": "Unknown error",
+    "description": "Reason used in the failed-save notification when the error has no message."
+  },
+  "saveQueued": {
+    "message": "Offline. Queued, and it will sync when the connection returns",
+    "description": "Notification when the page was queued for later because there is no connection."
+  },
+  "saveExists": {
+    "message": "Karakeep already has this bookmark",
+    "description": "Notification when the bookmark already exists on the server."
+  },
+  "saveDone": {
+    "message": "Saved to Karakeep",
+    "description": "Notification after a successful save."
+  },
+  "sidebarSearch": {
+    "message": "Search bookmarks",
+    "description": "Placeholder and accessible name of the search box."
+  },
+  "sidebarAddBookmark": {
+    "message": "Add bookmark",
+    "description": "Tooltip and accessible name of the add button, and the name of the add panel."
+  },
+  "sidebarSwitchToGrid": {
+    "message": "Switch to grid view",
+    "description": "Tooltip of the view button while the list view is shown."
+  },
+  "sidebarSwitchToList": {
+    "message": "Switch to list view",
+    "description": "Tooltip of the view button while the grid view is shown."
+  },
+  "sidebarMore": {
+    "message": "More",
+    "description": "Tooltip of the button that opens the menu."
+  },
+  "sidebarMenuSync": {
+    "message": "Sync all for offline use",
+    "description": "Menu item that downloads every bookmark for offline use."
+  },
+  "sidebarMenuOpenKarakeep": {
+    "message": "Open in Karakeep",
+    "description": "Menu item that opens the Karakeep website in a tab."
+  },
+  "sidebarAddCurrent": {
+    "message": "Add current tab",
+    "description": "Button that saves the page of the active tab."
+  },
+  "sidebarAddManualHeading": {
+    "message": "Or enter manually",
+    "description": "Heading above the manual add form."
+  },
+  "sidebarAddUrlLabel": {
+    "message": "URL",
+    "description": "Label of the address field in the add form."
+  },
+  "sidebarAddTitleLabel": {
+    "message": "Title (optional)",
+    "description": "Label of the title field in the add form."
+  },
+  "sidebarAddSubmit": {
+    "message": "Add",
+    "description": "Submit button of the manual add form."
+  },
+  "sidebarAddNotWeb": {
+    "message": "The current tab is not a web page. Only http or https addresses can be added.",
+    "description": "Shown when \"Add current tab\" is used on a tab such as about:blank."
+  },
+  "sidebarAdding": {
+    "message": "Adding…",
+    "description": "Progress text while a bookmark is being added."
+  },
+  "sidebarAddQueued": {
+    "message": "Queued while offline. It will be sent automatically when the connection returns.",
+    "description": "Result of adding a bookmark while offline."
+  },
+  "sidebarAddDone": {
+    "message": "Added.",
+    "description": "Result of adding a bookmark."
+  },
+  "sidebarAddExists": {
+    "message": "This address is already in Karakeep.",
+    "description": "Result when the server already has the address."
+  },
+  "sidebarScopesLabel": {
+    "message": "Bookmark scope",
+    "description": "Accessible name of the row of scope buttons."
+  },
+  "sidebarScopeAll": {
+    "message": "All",
+    "description": "Scope button: every bookmark. Keep it short, the row is narrow."
+  },
+  "sidebarScopeFavourites": {
+    "message": "Favorites",
+    "description": "Scope button: favorite bookmarks. Keep it short, the row is narrow."
+  },
+  "sidebarScopeArchived": {
+    "message": "Archived",
+    "description": "Scope button: archived bookmarks. Keep it short, the row is narrow."
+  },
+  "sidebarScopeLists": {
+    "message": "Lists",
+    "description": "Scope button: bookmark lists. Keep it short, the row is narrow."
+  },
+  "sidebarScopeTags": {
+    "message": "Tags",
+    "description": "Scope button: tags. Keep it short, the row is narrow."
+  },
+  "sidebarBack": {
+    "message": "Back",
+    "description": "Tooltip of the back button shown inside a list or tag."
+  },
+  "sidebarTypeNote": {
+    "message": "Note",
+    "description": "Shown instead of a domain for a text bookmark."
+  },
+  "sidebarTypeFile": {
+    "message": "File",
+    "description": "Shown instead of a domain for a file bookmark."
+  },
+  "sidebarUntitled": {
+    "message": "(Untitled)",
+    "description": "Title of a bookmark that has no title and no address."
+  },
+  "sidebarStateFailed": {
+    "message": "Sync failed",
+    "description": "Marker on a queued bookmark that the server rejected."
+  },
+  "sidebarStatePending": {
+    "message": "Waiting to sync",
+    "description": "Marker on a bookmark that is queued and not sent yet."
+  },
+  "sidebarDelete": {
+    "message": "Delete",
+    "description": "Button that removes a failed queued bookmark."
+  },
+  "sidebarActionOnBookmark": {
+    "message": "$1: $2",
+    "description": "Accessible name of a row button. $1 is the action (Retry or Delete), $2 is the bookmark title."
+  },
+  "sidebarSmartList": {
+    "message": "Smart list",
+    "description": "Badge on a list that is filled by a search rule."
+  },
+  "sidebarTagCount": {
+    "message": "Bookmarks: $1",
+    "description": "Accessible name of the number next to a tag. $1 is the number of bookmarks."
+  },
+  "sidebarReconnect": {
+    "message": "Reconnect",
+    "description": "Button in the offline line that tries to reach the server again."
+  },
+  "sidebarOffline": {
+    "message": "Offline. Showing cached content",
+    "description": "Status line while offline and there was never a full sync."
+  },
+  "sidebarOfflineSynced": {
+    "message": "Offline. Showing cached content (last full sync $1)",
+    "description": "Status line while offline. $1 is the date and time of the last full sync."
+  },
+  "sidebarPending": {
+    "message": "$1 waiting to sync",
+    "description": "Status line. $1 is the number of queued bookmarks."
+  },
+  "sidebarPendingPaused": {
+    "message": "$1 waiting to sync, paused because the API key was rejected",
+    "description": "Status line. $1 is the number of queued bookmarks."
+  },
+  "sidebarFailed": {
+    "message": "$1 failed to sync. Retry or delete them under “All”",
+    "description": "Status line. $1 is the number of rejected bookmarks. “All” is the first scope button."
+  },
+  "sidebarNotConnectedTitle": {
+    "message": "Not connected to Karakeep",
+    "description": "Title of the message shown before the extension is set up."
+  },
+  "sidebarNotConnectedText": {
+    "message": "Enter the server address and API key in the settings first.",
+    "description": "Text of the message shown before the extension is set up."
+  },
+  "sidebarLoading": {
+    "message": "Loading…",
+    "description": "Shown when loading takes a moment."
+  },
+  "sidebarLoadFailedBookmarks": {
+    "message": "Could not load bookmarks.",
+    "description": "Shown when loading bookmarks fails."
+  },
+  "sidebarLoadFailedLists": {
+    "message": "Could not load lists.",
+    "description": "Shown when loading the lists fails."
+  },
+  "sidebarLoadFailedTags": {
+    "message": "Could not load tags.",
+    "description": "Shown when loading the tags fails."
+  },
+  "sidebarNoMatch": {
+    "message": "No bookmarks match “$1”.",
+    "description": "Empty search result. $1 is the search text."
+  },
+  "sidebarNoMatchOffline": {
+    "message": "Offline: no cached bookmarks match “$1”.",
+    "description": "Empty search result while offline. $1 is the search text."
+  },
+  "sidebarEmpty": {
+    "message": "There are no bookmarks here yet.",
+    "description": "Empty scope."
+  },
+  "sidebarEmptyOffline": {
+    "message": "Offline: there are no cached bookmarks in this scope.",
+    "description": "Empty scope while offline."
+  },
+  "sidebarNoLists": {
+    "message": "There are no lists yet.",
+    "description": "Empty lists page."
+  },
+  "sidebarNoListsOffline": {
+    "message": "Offline: there are no cached lists.",
+    "description": "Empty lists page while offline."
+  },
+  "sidebarNoTags": {
+    "message": "There are no tags yet.",
+    "description": "Empty tags page."
+  },
+  "sidebarNoTagsOffline": {
+    "message": "Offline: there are no cached tags.",
+    "description": "Empty tags page while offline."
+  },
+  "sidebarSyncing": {
+    "message": "Downloading all bookmarks…",
+    "description": "Progress text of \"Sync all for offline use\"."
+  },
+  "sidebarSynced": {
+    "message": "Downloaded bookmarks: $1. You can browse and search them offline.",
+    "description": "Result of \"Sync all for offline use\". $1 is the number of bookmarks."
+  },
+  "optionsTitle": {
+    "message": "Sidebar for Karakeep settings",
+    "description": "Title of the settings page."
+  },
+  "optionsConnectionHeading": {
+    "message": "Connection",
+    "description": "Section heading."
+  },
+  "optionsAddressLabel": {
+    "message": "Server address",
+    "description": "Label of the server address field."
+  },
+  "optionsAddressHint": {
+    "message": "The address of your Karakeep server, without /api/v1. It must start with http:// or https://.",
+    "description": "Help text under the server address field."
+  },
+  "optionsAddressInvalid": {
+    "message": "Enter the full address, starting with http:// or https://.",
+    "description": "Error under the server address field."
+  },
+  "optionsApiKeyLabel": {
+    "message": "API key",
+    "description": "Label of the API key field. API key is a Karakeep term."
+  },
+  "optionsApiKeyHint": {
+    "message": "Create one in Karakeep under Settings > API Keys. The API key is stored as plain text in the Firefox profile on this computer.",
+    "description": "Help text under the API key field. Settings > API Keys is the menu path in Karakeep."
+  },
+  "optionsShowKey": {
+    "message": "Show API key",
+    "description": "Tooltip and accessible name of the button that reveals the key."
+  },
+  "optionsHideKey": {
+    "message": "Hide API key",
+    "description": "Tooltip and accessible name of the button that hides the key."
+  },
+  "optionsTestButton": {
+    "message": "Test connection",
+    "description": "Button that checks the address and key."
+  },
+  "optionsTesting": {
+    "message": "Connecting…",
+    "description": "Progress text of the connection test."
+  },
+  "optionsTestOk": {
+    "message": "Connected.",
+    "description": "Result of the connection test."
+  },
+  "optionsTestOkNamed": {
+    "message": "Connected. Signed in as: $1",
+    "description": "Result of the connection test. $1 is the Karakeep user name."
+  },
+  "optionsTestUnauthorized": {
+    "message": "The API key is invalid. Check it and try again.",
+    "description": "Result of the connection test when the server answers 401."
+  },
+  "optionsTestNeedsConfig": {
+    "message": "Enter the server address and API key first. The address must start with http:// or https://.",
+    "description": "Result of the connection test when a field is empty or the address is malformed."
+  },
+  "optionsPreferencesHeading": {
+    "message": "Preferences",
+    "description": "Section heading."
+  },
+  "optionsViewLegend": {
+    "message": "Default sidebar view",
+    "description": "Legend of the List/Grid choice."
+  },
+  "optionsViewList": {
+    "message": "List",
+    "description": "Radio button: list view."
+  },
+  "optionsViewGrid": {
+    "message": "Grid",
+    "description": "Radio button: grid view."
+  },
+  "optionsLogLevelLabel": {
+    "message": "Log level",
+    "description": "Label of the log level choice."
+  },
+  "optionsLogLevelInfo": {
+    "message": "Normal: log API calls and actions",
+    "description": "Option of the log level choice."
+  },
+  "optionsLogLevelDebug": {
+    "message": "Debug: also log cache and offline details",
+    "description": "Option of the log level choice."
+  },
+  "optionsSaveButton": {
+    "message": "Save",
+    "description": "Button that saves the settings."
+  },
+  "optionsSaved": {
+    "message": "Saved.",
+    "description": "Result of saving the settings."
+  },
+  "logHeading": {
+    "message": "Logs",
+    "description": "Section heading."
+  },
+  "logHint": {
+    "message": "Logs are kept only on this computer, up to 2,000 entries. An exported JSON file contains the addresses and keywords you opened, added and searched, so check it before sharing. The API key is never written to the log.",
+    "description": "Privacy note above the log viewer."
+  },
+  "logFilterLevel": {
+    "message": "Level",
+    "description": "Label of the level filter."
+  },
+  "logFilterCategory": {
+    "message": "Category",
+    "description": "Label of the category filter."
+  },
+  "logFilterAll": {
+    "message": "All",
+    "description": "Filter option that shows everything."
+  },
+  "logFilterInfo": {
+    "message": "Info and above",
+    "description": "Level filter option."
+  },
+  "logFilterWarn": {
+    "message": "Warnings and above",
+    "description": "Level filter option."
+  },
+  "logFilterError": {
+    "message": "Errors only",
+    "description": "Level filter option."
+  },
+  "logCategoryDebug": {
+    "message": "Debug",
+    "description": "Category name: technical log of API calls and cache."
+  },
+  "logCategoryAudit": {
+    "message": "Audit",
+    "description": "Category name: record of what the user did."
+  },
+  "logLevelDebug": {
+    "message": "Debug",
+    "description": "Level shown on a log row."
+  },
+  "logLevelInfo": {
+    "message": "Info",
+    "description": "Level shown on a log row."
+  },
+  "logLevelWarn": {
+    "message": "Warning",
+    "description": "Level shown on a log row."
+  },
+  "logLevelError": {
+    "message": "Error",
+    "description": "Level shown on a log row."
+  },
+  "logExport": {
+    "message": "Export JSON",
+    "description": "Button that saves the log as a file."
+  },
+  "logClear": {
+    "message": "Clear logs",
+    "description": "Button that starts clearing the log."
+  },
+  "logClearConfirm": {
+    "message": "Clear all logs? This cannot be undone.",
+    "description": "Question shown before the log is cleared."
+  },
+  "logClearConfirmButton": {
+    "message": "Clear",
+    "description": "Button that confirms clearing the log."
+  },
+  "logShowMore": {
+    "message": "Show more",
+    "description": "Button that shows older log rows."
+  },
+  "logSummary": {
+    "message": "Total: $1. Showing the latest $2.",
+    "description": "Line above the log. $1 is the number of entries, $2 is how many are shown."
+  },
+  "logEmpty": {
+    "message": "No logs match the filter.",
+    "description": "Shown when the filter matches nothing."
+  }
+}

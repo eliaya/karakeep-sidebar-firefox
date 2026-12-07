@@ -2,11 +2,14 @@
 // Events: 'filter' {level, category}, 'export', 'clear'.
 
 import { h, emit } from '../dom.js';
+import { t } from '../../core/i18n.js';
 import { formatLogTime } from '../text.js';
 
 const PAGE = 100;
-const LEVEL_LABEL = { debug: '除錯', info: '資訊', warn: '警告', error: '錯誤' };
-const CATEGORY_LABEL = { debug: '除錯', audit: '稽核' };
+const levelLabel = (level) => ({
+  debug: t('logLevelDebug'), info: t('logLevelInfo'), warn: t('logLevelWarn'), error: t('logLevelError'),
+})[level] ?? level;
+const categoryLabel = (category) => ({ debug: t('logCategoryDebug'), audit: t('logCategoryAudit') })[category] ?? category;
 
 export class LogViewer extends EventTarget {
   #entries = [];
@@ -67,13 +70,13 @@ export class LogViewer extends EventTarget {
     this.list.replaceChildren(...shown.map((e) => h('li', { class: 'log-entry' },
       h('div', { class: 'log-head' },
         h('time', { datetime: e.ts }, formatLogTime(e.ts)),
-        h('span', { class: `log-level level-${e.level}` }, LEVEL_LABEL[e.level] ?? e.level),
-        h('span', { class: 'log-category' }, CATEGORY_LABEL[e.category] ?? e.category),
+        h('span', { class: `log-level level-${e.level}` }, levelLabel(e.level)),
+        h('span', { class: 'log-category' }, categoryLabel(e.category)),
         h('span', { class: 'log-event' }, e.event)),
       e.data != null && h('pre', { class: 'log-data' }, JSON.stringify(e.data)),
     )));
     const total = this.#entries.length;
-    this.summary.textContent = total ? `共 ${total} 筆，顯示最新的 ${shown.length} 筆。` : '沒有符合條件的日誌。';
+    this.summary.textContent = total ? t('logSummary', [String(total), String(shown.length)]) : t('logEmpty');
     this.more.hidden = shown.length >= total;
   }
 

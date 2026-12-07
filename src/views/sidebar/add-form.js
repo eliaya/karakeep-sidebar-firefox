@@ -1,4 +1,4 @@
-// "新增書籤" panel: add the current tab, or a typed URL and title.
+// The add-bookmark panel: add the current tab, or a typed URL and title.
 // Events: 'add-current', 'add-manual' {url, title}, 'close'.
 
 import { emit } from '../dom.js';

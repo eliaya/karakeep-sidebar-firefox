@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-Hant-TW">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sidebar for Karakeep 設定</title>
+  <title data-i18n="optionsTitle"></title>
   <link rel="stylesheet" href="../src/views/base.css">
   <link rel="stylesheet" href="../src/views/options/options.css">
   <script type="module" src="options.js"></script>
@@ -18,81 +18,81 @@
 
   <main class="page">
     <form id="settings" class="section" novalidate>
-      <h2 class="title">連線</h2>
+      <h2 class="title" data-i18n="optionsConnectionHeading"></h2>
       <div class="field">
-        <label for="address">伺服器網址</label>
+        <label for="address" data-i18n="optionsAddressLabel"></label>
         <input id="address" name="address" type="url" placeholder="https://karakeep.example.com"
                autocomplete="off" spellcheck="false" aria-describedby="address-hint">
-        <p class="hint" id="address-hint">Karakeep 的網址，不含 /api/v1。必須以 http:// 或 https:// 開頭。</p>
+        <p class="hint" id="address-hint" data-i18n="optionsAddressHint"></p>
         <p class="tone-error" data-error-for="address" hidden></p>
       </div>
       <div class="field">
-        <label for="api-key">API key</label>
+        <label for="api-key" data-i18n="optionsApiKeyLabel"></label>
         <div class="key-row">
           <input id="api-key" name="apiKey" type="password" autocomplete="off" spellcheck="false" aria-describedby="key-hint">
-          <button type="button" class="icon-button" data-action="reveal" aria-pressed="false" title="顯示 API key"
-                  aria-label="顯示 API key"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></button>
+          <button type="button" class="icon-button" data-action="reveal" aria-pressed="false"
+                  data-i18n-attr="title:optionsShowKey;aria-label:optionsShowKey"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></button>
         </div>
-        <p class="hint" id="key-hint">在 Karakeep 的 Settings &gt; API Keys 建立。API key 以明文存放在這台電腦的 Firefox 設定檔中。</p>
+        <p class="hint" id="key-hint" data-i18n="optionsApiKeyHint"></p>
       </div>
       <div class="inline">
-        <button type="button" class="secondary" data-action="test">測試連線</button>
+        <button type="button" class="secondary" data-action="test" data-i18n="optionsTestButton"></button>
         <p class="result" data-result="test" role="status"></p>
       </div>
 
-      <h2 class="title">偏好</h2>
+      <h2 class="title" data-i18n="optionsPreferencesHeading"></h2>
       <fieldset class="field">
-        <legend>側邊欄預設檢視</legend>
+        <legend data-i18n="optionsViewLegend"></legend>
         <div class="choices">
-          <label><input type="radio" name="viewMode" value="list"> 列表</label>
-          <label><input type="radio" name="viewMode" value="grid"> 格狀</label>
+          <label><input type="radio" name="viewMode" value="list"> <span data-i18n="optionsViewList"></span></label>
+          <label><input type="radio" name="viewMode" value="grid"> <span data-i18n="optionsViewGrid"></span></label>
         </div>
       </fieldset>
       <div class="field">
-        <label for="log-level">日誌層級</label>
+        <label for="log-level" data-i18n="optionsLogLevelLabel"></label>
         <select id="log-level" name="logLevel">
-          <option value="info">一般：記錄 API 呼叫與操作</option>
-          <option value="debug">除錯：另外記錄快取與離線的細節</option>
+          <option value="info" data-i18n="optionsLogLevelInfo"></option>
+          <option value="debug" data-i18n="optionsLogLevelDebug"></option>
         </select>
       </div>
       <div class="inline">
-        <button type="submit" class="primary">儲存</button>
+        <button type="submit" class="primary" data-i18n="optionsSaveButton"></button>
         <p class="result" data-result="save" role="status"></p>
       </div>
     </form>
 
     <section id="logs" class="section" aria-labelledby="logs-title">
-      <h2 class="title" id="logs-title">日誌</h2>
-      <p class="hint">日誌只存在這台電腦，最多保留 2,000 筆。匯出的 JSON 含有你開啟、新增與搜尋過的網址和關鍵字，分享前請先檢查。API key 不會寫入日誌。</p>
+      <h2 class="title" id="logs-title" data-i18n="logHeading"></h2>
+      <p class="hint" data-i18n="logHint"></p>
       <div class="inline">
-        <label class="inline-field">層級
+        <label class="inline-field"><span data-i18n="logFilterLevel"></span>
           <select name="level">
-            <option value="">全部</option>
-            <option value="info">資訊以上</option>
-            <option value="warn">警告以上</option>
-            <option value="error">僅錯誤</option>
+            <option value="" data-i18n="logFilterAll"></option>
+            <option value="info" data-i18n="logFilterInfo"></option>
+            <option value="warn" data-i18n="logFilterWarn"></option>
+            <option value="error" data-i18n="logFilterError"></option>
           </select>
         </label>
-        <label class="inline-field">類別
+        <label class="inline-field"><span data-i18n="logFilterCategory"></span>
           <select name="category">
-            <option value="">全部</option>
-            <option value="debug">除錯</option>
-            <option value="audit">稽核</option>
+            <option value="" data-i18n="logFilterAll"></option>
+            <option value="debug" data-i18n="logCategoryDebug"></option>
+            <option value="audit" data-i18n="logCategoryAudit"></option>
           </select>
         </label>
         <span class="spacer"></span>
-        <button type="button" class="secondary" data-action="export">匯出 JSON</button>
-        <button type="button" class="secondary" data-action="clear">清除日誌</button>
+        <button type="button" class="secondary" data-action="export" data-i18n="logExport"></button>
+        <button type="button" class="secondary" data-action="clear" data-i18n="logClear"></button>
       </div>
       <div class="confirm inline" hidden>
-        <p>要清除所有日誌嗎？清除後無法復原。</p>
-        <button type="button" class="secondary" data-action="confirm-clear">清除</button>
-        <button type="button" class="quiet" data-action="cancel-clear">取消</button>
+        <p data-i18n="logClearConfirm"></p>
+        <button type="button" class="secondary" data-action="confirm-clear" data-i18n="logClearConfirmButton"></button>
+        <button type="button" class="quiet" data-action="cancel-clear" data-i18n="commonCancel"></button>
       </div>
       <p class="log-summary" role="status"></p>
       <ol class="log-list"></ol>
       <div>
-        <button type="button" class="secondary" data-action="more" hidden>顯示更多</button>
+        <button type="button" class="secondary" data-action="more" data-i18n="logShowMore" hidden></button>
       </div>
     </section>
   </main>

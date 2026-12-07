@@ -1,4 +1,4 @@
-// Scope buttons (全部 / 最愛 / 封存 / 清單 / 標籤) and the back row shown inside a list or tag.
+// Scope buttons (All / Favorites / Archived / Lists / Tags) and the back row shown inside a list or tag.
 // Events: 'select' (scope kind), 'back'.
 
 import { emit } from '../dom.js';

@@ -2,6 +2,7 @@
 // Events: 'command' ('options' | 'retry-load').
 
 import { h, icon, emit } from '../dom.js';
+import { t } from '../../core/i18n.js';
 import { errorText, formatTime } from '../text.js';
 
 /**
@@ -12,22 +13,22 @@ export function statusLines({ offline = false, lastSync = null, outbox = { items
   const lines = [];
   if (error) {
     const action = error.name === 'UnauthorizedError' || error.name === 'ConfigError'
-      ? { label: '開啟設定', command: 'options' }
-      : { label: '重試', command: 'retry-load' };
+      ? { label: t('commonOpenSettings'), command: 'options' }
+      : { label: t('commonRetry'), command: 'retry-load' };
     lines.push({ icon: 'alert', tone: 'error', text: errorText(error), action });
   }
   if (offline) {
-    const when = lastSync ? `（上次完整同步 ${formatTime(lastSync.at)}）` : '';
-    lines.push({ icon: 'offline', text: `離線，顯示快取內容${when}`, action: { label: '重新連線', command: 'retry-load' } });
+    const text = lastSync ? t('sidebarOfflineSynced', formatTime(lastSync.at)) : t('sidebarOffline');
+    lines.push({ icon: 'offline', text, action: { label: t('sidebarReconnect'), command: 'retry-load' } });
   }
   const pending = outbox.items.filter((i) => i.state === 'pending').length;
   const failed = outbox.items.length - pending;
   if (pending && outbox.paused) {
-    lines.push({ icon: 'clock', text: `${pending} 筆待同步，API key 被拒而暫停`, action: { label: '開啟設定', command: 'options' } });
+    lines.push({ icon: 'clock', text: t('sidebarPendingPaused', String(pending)), action: { label: t('commonOpenSettings'), command: 'options' } });
   } else if (pending) {
-    lines.push({ icon: 'clock', text: `${pending} 筆待同步` });
+    lines.push({ icon: 'clock', text: t('sidebarPending', String(pending)) });
   }
-  if (failed) lines.push({ icon: 'alert', tone: 'error', text: `${failed} 筆同步失敗，可在「全部」中重試或刪除` });
+  if (failed) lines.push({ icon: 'alert', tone: 'error', text: t('sidebarFailed', String(failed)) });
   if (notice) lines.push({ icon: 'check', text: notice });
   return lines;
 }

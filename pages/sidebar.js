@@ -7,6 +7,7 @@ import { SettingsModel } from '../src/models/settings-model.js';
 import { BookmarkModel } from '../src/models/bookmark-model.js';
 import { TaxonomyModel } from '../src/models/taxonomy-model.js';
 import { OutboxModel } from '../src/models/outbox-model.js';
+import { localize } from '../src/views/dom.js';
 import { Toolbar } from '../src/views/sidebar/toolbar.js';
 import { AddForm } from '../src/views/sidebar/add-form.js';
 import { ScopeNav } from '../src/views/sidebar/scope-nav.js';
@@ -14,6 +15,8 @@ import { StatusBar } from '../src/views/sidebar/status-bar.js';
 import { BookmarkList } from '../src/views/sidebar/bookmark-list.js';
 import { Picker } from '../src/views/sidebar/picker.js';
 import { SidebarController } from '../src/controllers/sidebar-controller.js';
+
+localize(); // static text first, so the controller only has dynamic text left to render
 
 const $ = (selector) => document.querySelector(selector);
 const store = createStore(browser.storage.local);
