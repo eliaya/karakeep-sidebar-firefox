@@ -21,11 +21,11 @@ Sidebar for Karakeep 是 Firefox 的側邊欄擴充套件（Manifest V3），透
 
 ## 介面語言
 
-介面語言跟隨 Firefox 的介面語言，擴充套件內沒有語言選項。目前內建英文（`en`，預設）與繁體中文（`zh_TW`）；其他語言的 Firefox 會顯示英文。日期與時間也依 Firefox 的介面語言格式化。
+介面語言跟隨 Firefox 的介面語言，擴充套件內沒有語言選項。目前內建英文（`en`，預設）、繁體中文（`zh_TW`）、簡體中文（`zh_CN`）與日文（`ja`）；其他語言的 Firefox 會顯示英文。日期與時間也依 Firefox 的介面語言格式化。
 
 新增一種語言：
 
-1. 把 `_locales/en` 複製為 `_locales/<語言代碼>`（資料夾名稱用底線，例如 `ja`、`pt_BR`），翻譯 `messages.json` 裡每一則的 `message`。
+1. 把 `_locales/en` 複製為 `_locales/<語言代碼>`（資料夾名稱用底線，例如 `ko`、`pt_BR`），翻譯 `messages.json` 裡每一則的 `message`。
 2. 保留 `$1`、`$2` 等代換符號，且與英文版一致；訊息裡不要用其他 `$`。
 3. 執行 `node --test`。測試會檢查各語言的鍵相同、代換符號一致，以及程式與頁面用到的鍵都存在。
 

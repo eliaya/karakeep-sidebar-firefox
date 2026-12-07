@@ -1,0 +1,502 @@
+{
+  "manifestName": {
+    "message": "Sidebar for Karakeep",
+    "description": "Extension name, also the sidebar title. Keep the product name as it is."
+  },
+  "manifestDescription": {
+    "message": "非公式。セルフホストの Karakeep サーバーのブックマークを、Firefox のサイドバーで閲覧・検索・追加できます。",
+    "description": "Extension description shown in about:addons. At most 132 characters."
+  },
+  "manifestCommandOpenSidebar": {
+    "message": "Karakeep サイドバーを開く",
+    "description": "Label of the keyboard shortcut that opens the sidebar, shown in about:addons."
+  },
+  "manifestCommandSaveTab": {
+    "message": "現在のページを Karakeep に保存",
+    "description": "Label of the keyboard shortcut that saves the current page, shown in about:addons."
+  },
+  "commonOpenSettings": {
+    "message": "設定を開く",
+    "description": "Button or menu item that opens the extension settings page."
+  },
+  "commonRetry": {
+    "message": "再試行",
+    "description": "Button that tries again."
+  },
+  "commonClose": {
+    "message": "閉じる",
+    "description": "Button that closes a panel."
+  },
+  "commonCancel": {
+    "message": "キャンセル",
+    "description": "Button that dismisses a confirmation."
+  },
+  "errorUnauthorized": {
+    "message": "API キーが無効か、有効期限が切れています。設定で更新してください。",
+    "description": "Shown when the server answers 401."
+  },
+  "errorRateLimited": {
+    "message": "サーバーが一時的にリクエストの受け付けを制限しています。しばらくしてからもう一度お試しください。",
+    "description": "Shown when the server answers 429."
+  },
+  "errorConfig": {
+    "message": "サーバーのアドレスまたは API キーがまだ設定されていません。",
+    "description": "Shown when the settings are empty."
+  },
+  "errorNetwork": {
+    "message": "サーバーに接続できません。アドレスとネットワーク接続を確認してください。",
+    "description": "Shown when the request fails before any answer."
+  },
+  "errorTimeout": {
+    "message": "サーバーから応答がありません。しばらくしてからもう一度お試しください。",
+    "description": "Shown when the request times out."
+  },
+  "errorHttp": {
+    "message": "サーバーがエラーを返しました（HTTP $1）。",
+    "description": "$1 is the HTTP status code, for example 503."
+  },
+  "errorNotKarakeep": {
+    "message": "サーバーの応答は Karakeep API のものではありません。サーバーのアドレスを確認してください。",
+    "description": "Shown when the address answers with something that is not the Karakeep API."
+  },
+  "errorInvalidUrl": {
+    "message": "アドレスが正しくありません。追加できるのは http または https のアドレスだけです。",
+    "description": "Shown when a typed bookmark address is rejected."
+  },
+  "errorUnexpected": {
+    "message": "予期しないエラーが発生しました。詳細はログに記録されています。",
+    "description": "Fallback for errors without a specific message."
+  },
+  "saveCannotSave": {
+    "message": "このページは Karakeep に保存できません",
+    "description": "Notification after the save shortcut on a page that is not http or https."
+  },
+  "saveNeedsConfig": {
+    "message": "先に設定でサーバーのアドレスと API キーを設定してください",
+    "description": "Notification after the save shortcut when the extension is not set up."
+  },
+  "saveUnauthorized": {
+    "message": "API キーが無効です。設定で更新してください",
+    "description": "Notification after the save shortcut when the server rejects the key."
+  },
+  "saveFailed": {
+    "message": "保存できませんでした：$1",
+    "description": "Notification after a failed save. $1 is a short reason from the error."
+  },
+  "saveUnknownError": {
+    "message": "不明なエラー",
+    "description": "Reason used in the failed-save notification when the error has no message."
+  },
+  "saveQueued": {
+    "message": "オフラインです。キューに追加しました。接続が回復すると同期されます",
+    "description": "Notification when the page was queued for later because there is no connection."
+  },
+  "saveExists": {
+    "message": "このブックマークは Karakeep に登録済みです",
+    "description": "Notification when the bookmark already exists on the server."
+  },
+  "saveDone": {
+    "message": "Karakeep に保存しました",
+    "description": "Notification after a successful save."
+  },
+  "sidebarSearch": {
+    "message": "ブックマークを検索",
+    "description": "Placeholder and accessible name of the search box."
+  },
+  "sidebarAddBookmark": {
+    "message": "ブックマークを追加",
+    "description": "Tooltip and accessible name of the add button, and the name of the add panel."
+  },
+  "sidebarSwitchToGrid": {
+    "message": "グリッド表示に切り替え",
+    "description": "Tooltip of the view button while the list view is shown."
+  },
+  "sidebarSwitchToList": {
+    "message": "リスト表示に切り替え",
+    "description": "Tooltip of the view button while the grid view is shown."
+  },
+  "sidebarMore": {
+    "message": "その他",
+    "description": "Tooltip of the button that opens the menu."
+  },
+  "sidebarMenuSync": {
+    "message": "すべてを同期してオフラインで使う",
+    "description": "Menu item that downloads every bookmark for offline use."
+  },
+  "sidebarMenuOpenKarakeep": {
+    "message": "Karakeep で開く",
+    "description": "Menu item that opens the Karakeep website in a tab."
+  },
+  "sidebarAddCurrent": {
+    "message": "現在のタブを追加",
+    "description": "Button that saves the page of the active tab."
+  },
+  "sidebarAddManualHeading": {
+    "message": "または手動で入力",
+    "description": "Heading above the manual add form."
+  },
+  "sidebarAddUrlLabel": {
+    "message": "URL",
+    "description": "Label of the address field in the add form."
+  },
+  "sidebarAddTitleLabel": {
+    "message": "タイトル（任意）",
+    "description": "Label of the title field in the add form."
+  },
+  "sidebarAddSubmit": {
+    "message": "追加",
+    "description": "Submit button of the manual add form."
+  },
+  "sidebarAddNotWeb": {
+    "message": "現在のタブはウェブページではありません。追加できるのは http または https のアドレスだけです。",
+    "description": "Shown when \"Add current tab\" is used on a tab such as about:blank."
+  },
+  "sidebarAdding": {
+    "message": "追加中…",
+    "description": "Progress text while a bookmark is being added."
+  },
+  "sidebarAddQueued": {
+    "message": "オフラインのためキューに追加しました。接続が回復すると自動的に送信されます。",
+    "description": "Result of adding a bookmark while offline."
+  },
+  "sidebarAddDone": {
+    "message": "追加しました。",
+    "description": "Result of adding a bookmark."
+  },
+  "sidebarAddExists": {
+    "message": "このアドレスは Karakeep に登録済みです。",
+    "description": "Result when the server already has the address."
+  },
+  "sidebarScopesLabel": {
+    "message": "ブックマークの範囲",
+    "description": "Accessible name of the row of scope buttons."
+  },
+  "sidebarScopeAll": {
+    "message": "すべて",
+    "description": "Scope button: every bookmark. Keep it short, the row is narrow."
+  },
+  "sidebarScopeFavourites": {
+    "message": "お気に入り",
+    "description": "Scope button: favorite bookmarks. Keep it short, the row is narrow."
+  },
+  "sidebarScopeArchived": {
+    "message": "保管",
+    "description": "Scope button: archived bookmarks. Keep it short, the row is narrow."
+  },
+  "sidebarScopeLists": {
+    "message": "リスト",
+    "description": "Scope button: bookmark lists. Keep it short, the row is narrow."
+  },
+  "sidebarScopeTags": {
+    "message": "タグ",
+    "description": "Scope button: tags. Keep it short, the row is narrow."
+  },
+  "sidebarBack": {
+    "message": "戻る",
+    "description": "Tooltip of the back button shown inside a list or tag."
+  },
+  "sidebarTypeNote": {
+    "message": "ノート",
+    "description": "Shown instead of a domain for a text bookmark."
+  },
+  "sidebarTypeFile": {
+    "message": "ファイル",
+    "description": "Shown instead of a domain for a file bookmark."
+  },
+  "sidebarUntitled": {
+    "message": "（無題）",
+    "description": "Title of a bookmark that has no title and no address."
+  },
+  "sidebarStateFailed": {
+    "message": "同期に失敗",
+    "description": "Marker on a queued bookmark that the server rejected."
+  },
+  "sidebarStatePending": {
+    "message": "同期待ち",
+    "description": "Marker on a bookmark that is queued and not sent yet."
+  },
+  "sidebarDelete": {
+    "message": "削除",
+    "description": "Button that removes a failed queued bookmark."
+  },
+  "sidebarActionOnBookmark": {
+    "message": "$1：$2",
+    "description": "Accessible name of a row button. $1 is the action (Retry or Delete), $2 is the bookmark title."
+  },
+  "sidebarSmartList": {
+    "message": "スマートリスト",
+    "description": "Badge on a list that is filled by a search rule."
+  },
+  "sidebarTagCount": {
+    "message": "ブックマーク：$1",
+    "description": "Accessible name of the number next to a tag. $1 is the number of bookmarks."
+  },
+  "sidebarReconnect": {
+    "message": "再接続",
+    "description": "Button in the offline line that tries to reach the server again."
+  },
+  "sidebarOffline": {
+    "message": "オフライン。キャッシュを表示しています",
+    "description": "Status line while offline and there was never a full sync."
+  },
+  "sidebarOfflineSynced": {
+    "message": "オフライン。キャッシュを表示しています（前回の完全同期：$1）",
+    "description": "Status line while offline. $1 is the date and time of the last full sync."
+  },
+  "sidebarPending": {
+    "message": "$1 件が同期待ち",
+    "description": "Status line. $1 is the number of queued bookmarks."
+  },
+  "sidebarPendingPaused": {
+    "message": "$1 件が同期待ち（API キーが拒否されたため一時停止中）",
+    "description": "Status line. $1 is the number of queued bookmarks."
+  },
+  "sidebarFailed": {
+    "message": "$1 件の同期に失敗しました。「すべて」で再試行または削除できます",
+    "description": "Status line. $1 is the number of rejected bookmarks. “All” is the first scope button."
+  },
+  "sidebarNotConnectedTitle": {
+    "message": "Karakeep に接続されていません",
+    "description": "Title of the message shown before the extension is set up."
+  },
+  "sidebarNotConnectedText": {
+    "message": "先に設定でサーバーのアドレスと API キーを入力してください。",
+    "description": "Text of the message shown before the extension is set up."
+  },
+  "sidebarLoading": {
+    "message": "読み込み中…",
+    "description": "Shown when loading takes a moment."
+  },
+  "sidebarLoadFailedBookmarks": {
+    "message": "ブックマークを読み込めませんでした。",
+    "description": "Shown when loading bookmarks fails."
+  },
+  "sidebarLoadFailedLists": {
+    "message": "リストを読み込めませんでした。",
+    "description": "Shown when loading the lists fails."
+  },
+  "sidebarLoadFailedTags": {
+    "message": "タグを読み込めませんでした。",
+    "description": "Shown when loading the tags fails."
+  },
+  "sidebarNoMatch": {
+    "message": "「$1」に一致するブックマークはありません。",
+    "description": "Empty search result. $1 is the search text."
+  },
+  "sidebarNoMatchOffline": {
+    "message": "オフライン：キャッシュに「$1」に一致するブックマークはありません。",
+    "description": "Empty search result while offline. $1 is the search text."
+  },
+  "sidebarEmpty": {
+    "message": "ここにはまだブックマークがありません。",
+    "description": "Empty scope."
+  },
+  "sidebarEmptyOffline": {
+    "message": "オフライン：この範囲にキャッシュされたブックマークはありません。",
+    "description": "Empty scope while offline."
+  },
+  "sidebarNoLists": {
+    "message": "リストはまだありません。",
+    "description": "Empty lists page."
+  },
+  "sidebarNoListsOffline": {
+    "message": "オフライン：キャッシュされたリストはありません。",
+    "description": "Empty lists page while offline."
+  },
+  "sidebarNoTags": {
+    "message": "タグはまだありません。",
+    "description": "Empty tags page."
+  },
+  "sidebarNoTagsOffline": {
+    "message": "オフライン：キャッシュされたタグはありません。",
+    "description": "Empty tags page while offline."
+  },
+  "sidebarSyncing": {
+    "message": "すべてのブックマークをダウンロード中…",
+    "description": "Progress text of \"Sync all for offline use\"."
+  },
+  "sidebarSynced": {
+    "message": "$1 件のブックマークをダウンロードしました。オフラインでも閲覧・検索できます。",
+    "description": "Result of \"Sync all for offline use\". $1 is the number of bookmarks."
+  },
+  "optionsTitle": {
+    "message": "Sidebar for Karakeep の設定",
+    "description": "Title of the settings page."
+  },
+  "optionsConnectionHeading": {
+    "message": "接続",
+    "description": "Section heading."
+  },
+  "optionsAddressLabel": {
+    "message": "サーバーのアドレス",
+    "description": "Label of the server address field."
+  },
+  "optionsAddressHint": {
+    "message": "Karakeep サーバーのアドレス（/api/v1 は含めません）。http:// または https:// で始まる必要があります。",
+    "description": "Help text under the server address field."
+  },
+  "optionsAddressInvalid": {
+    "message": "http:// または https:// で始まる完全なアドレスを入力してください。",
+    "description": "Error under the server address field."
+  },
+  "optionsApiKeyLabel": {
+    "message": "API キー",
+    "description": "Label of the API key field. API key is a Karakeep term."
+  },
+  "optionsApiKeyHint": {
+    "message": "Karakeep の Settings > API Keys で作成します。API キーは、このコンピューターの Firefox プロファイルに平文で保存されます。",
+    "description": "Help text under the API key field. Settings > API Keys is the menu path in Karakeep."
+  },
+  "optionsShowKey": {
+    "message": "API キーを表示",
+    "description": "Tooltip and accessible name of the button that reveals the key."
+  },
+  "optionsHideKey": {
+    "message": "API キーを非表示",
+    "description": "Tooltip and accessible name of the button that hides the key."
+  },
+  "optionsTestButton": {
+    "message": "接続をテスト",
+    "description": "Button that checks the address and key."
+  },
+  "optionsTesting": {
+    "message": "接続中…",
+    "description": "Progress text of the connection test."
+  },
+  "optionsTestOk": {
+    "message": "接続しました。",
+    "description": "Result of the connection test."
+  },
+  "optionsTestOkNamed": {
+    "message": "接続しました。サインイン中のユーザー：$1",
+    "description": "Result of the connection test. $1 is the Karakeep user name."
+  },
+  "optionsTestUnauthorized": {
+    "message": "API キーが無効です。確認してからもう一度お試しください。",
+    "description": "Result of the connection test when the server answers 401."
+  },
+  "optionsTestNeedsConfig": {
+    "message": "先にサーバーのアドレスと API キーを入力してください。アドレスは http:// または https:// で始まる必要があります。",
+    "description": "Result of the connection test when a field is empty or the address is malformed."
+  },
+  "optionsPreferencesHeading": {
+    "message": "設定項目",
+    "description": "Section heading."
+  },
+  "optionsViewLegend": {
+    "message": "サイドバーの既定の表示",
+    "description": "Legend of the List/Grid choice."
+  },
+  "optionsViewList": {
+    "message": "リスト",
+    "description": "Radio button: list view."
+  },
+  "optionsViewGrid": {
+    "message": "グリッド",
+    "description": "Radio button: grid view."
+  },
+  "optionsLogLevelLabel": {
+    "message": "ログレベル",
+    "description": "Label of the log level choice."
+  },
+  "optionsLogLevelInfo": {
+    "message": "通常：API 呼び出しと操作を記録",
+    "description": "Option of the log level choice."
+  },
+  "optionsLogLevelDebug": {
+    "message": "デバッグ：キャッシュとオフラインの詳細も記録",
+    "description": "Option of the log level choice."
+  },
+  "optionsSaveButton": {
+    "message": "保存",
+    "description": "Button that saves the settings."
+  },
+  "optionsSaved": {
+    "message": "保存しました。",
+    "description": "Result of saving the settings."
+  },
+  "logHeading": {
+    "message": "ログ",
+    "description": "Section heading."
+  },
+  "logHint": {
+    "message": "ログはこのコンピューターにのみ保存され、最大 2,000 件まで保持されます。エクスポートした JSON ファイルには、開いた・追加した・検索したアドレスやキーワードが含まれるため、共有する前に内容を確認してください。API キーがログに書き込まれることはありません。",
+    "description": "Privacy note above the log viewer."
+  },
+  "logFilterLevel": {
+    "message": "レベル",
+    "description": "Label of the level filter."
+  },
+  "logFilterCategory": {
+    "message": "カテゴリ",
+    "description": "Label of the category filter."
+  },
+  "logFilterAll": {
+    "message": "すべて",
+    "description": "Filter option that shows everything."
+  },
+  "logFilterInfo": {
+    "message": "情報以上",
+    "description": "Level filter option."
+  },
+  "logFilterWarn": {
+    "message": "警告以上",
+    "description": "Level filter option."
+  },
+  "logFilterError": {
+    "message": "エラーのみ",
+    "description": "Level filter option."
+  },
+  "logCategoryDebug": {
+    "message": "デバッグ",
+    "description": "Category name: technical log of API calls and cache."
+  },
+  "logCategoryAudit": {
+    "message": "監査",
+    "description": "Category name: record of what the user did."
+  },
+  "logLevelDebug": {
+    "message": "デバッグ",
+    "description": "Level shown on a log row."
+  },
+  "logLevelInfo": {
+    "message": "情報",
+    "description": "Level shown on a log row."
+  },
+  "logLevelWarn": {
+    "message": "警告",
+    "description": "Level shown on a log row."
+  },
+  "logLevelError": {
+    "message": "エラー",
+    "description": "Level shown on a log row."
+  },
+  "logExport": {
+    "message": "JSON をエクスポート",
+    "description": "Button that saves the log as a file."
+  },
+  "logClear": {
+    "message": "ログを消去",
+    "description": "Button that starts clearing the log."
+  },
+  "logClearConfirm": {
+    "message": "すべてのログを消去しますか？この操作は元に戻せません。",
+    "description": "Question shown before the log is cleared."
+  },
+  "logClearConfirmButton": {
+    "message": "消去",
+    "description": "Button that confirms clearing the log."
+  },
+  "logShowMore": {
+    "message": "さらに表示",
+    "description": "Button that shows older log rows."
+  },
+  "logSummary": {
+    "message": "合計 $1 件、最新の $2 件を表示しています。",
+    "description": "Line above the log. $1 is the number of entries, $2 is how many are shown."
+  },
+  "logEmpty": {
+    "message": "条件に一致するログはありません。",
+    "description": "Shown when the filter matches nothing."
+  }
+}
