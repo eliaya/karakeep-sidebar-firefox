@@ -1,6 +1,6 @@
 {
   "name": "sidebar-for-karakeep",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -10,6 +10,6 @@
     "build": "npx --yes web-ext@10.9.0 build --source-dir . --artifacts-dir dist --overwrite-dest"
   },
   "webExt": {
-    "ignoreFiles": ["*.md", "package.json", "test", "screenshots", "dist"]
+    "ignoreFiles": ["*.md", "package.json", "test", "screenshots", "dist", "amo"]
   }
 }

@@ -81,6 +81,7 @@ npx --yes web-ext@10.9.0 run
 - 匯出的 JSON 含有你開啟或新增過的網址與搜尋字詞，分享前請先檢查。
 - API key 以明文存放在 `storage.local`，與官方擴充套件相同。能讀取你 Firefox 設定檔的人，就能讀到金鑰。
 - 本擴充套件只與你自己的 Karakeep 伺服器通訊。顯示縮圖時，瀏覽器另會向書籤所指的圖片與 favicon 主機取圖。
+- 完整的資料傳送與儲存說明見 [PRIVACY.md](PRIVACY.md)。
 
 ## 權限說明
 
@@ -107,7 +108,7 @@ npx --yes web-ext@10.9.0 sign --channel unlisted \
 
 簽章後的 XPI 會放在 `web-ext-artifacts/`，再用 Firefox 的「從檔案安裝附加元件」安裝。
 
-注意：`manifest.json` 中的 `data_collection_permissions` 宣告為 `none`。若要上架 AMO，請先對照 Extension Workshop 的說明重新確認，因為資料雖然只送到你自己的伺服器，仍可能需要宣告 `bookmarksInfo` 或 `searchTerms`。
+`manifest.json` 的 `data_collection_permissions` 宣告為 `browsingActivity` 與 `authenticationInfo`：儲存網頁時會把網址和標題，以及每次請求的 API key，送往你設定的 Karakeep 伺服器。
 
 ## 開發
 

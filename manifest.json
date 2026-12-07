@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "__MSG_manifestName__",
   "default_locale": "en",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "__MSG_manifestDescription__",
   "icons": {
     "48": "icons/icon.svg",
@@ -38,7 +38,7 @@
     "gecko": {
       "id": "sidebar-for-karakeep@el10t10",
       "strict_min_version": "140.0",
-      "data_collection_permissions": { "required": ["none"] }
+      "data_collection_permissions": { "required": ["browsingActivity", "authenticationInfo"] }
     }
   }
 }
