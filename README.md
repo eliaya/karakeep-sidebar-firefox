@@ -19,6 +19,18 @@ Sidebar for Karakeep 是 Firefox 的側邊欄擴充套件（Manifest V3），透
 - 快捷鍵：Alt+Shift+K 開啟側邊欄，可在 `about:addons` 的「管理擴充套件快捷鍵」中自訂。
 - 離線可用：快取、待送佇列與自動補送，詳見「離線行為」。
 
+## 介面語言
+
+介面語言跟隨 Firefox 的介面語言，擴充套件內沒有語言選項。目前內建英文（`en`，預設）與繁體中文（`zh_TW`）；其他語言的 Firefox 會顯示英文。日期與時間也依 Firefox 的介面語言格式化。
+
+新增一種語言：
+
+1. 把 `_locales/en` 複製為 `_locales/<語言代碼>`（資料夾名稱用底線，例如 `ja`、`pt_BR`），翻譯 `messages.json` 裡每一則的 `message`。
+2. 保留 `$1`、`$2` 等代換符號，且與英文版一致；訊息裡不要用其他 `$`。
+3. 執行 `node --test`。測試會檢查各語言的鍵相同、代換符號一致，以及程式與頁面用到的鍵都存在。
+
+所有介面文字都在 `_locales/`；`src/` 與 `pages/` 只放鍵，由 `src/core/i18n.js` 的 `t()` 與頁面上的 `data-i18n` 屬性取得文字。
+
 ## 開發安裝
 
 1. 在 Firefox 開啟 `about:debugging`。
@@ -43,7 +55,7 @@ npx --yes web-ext@10.9.0 run
 
 1. 預設快捷鍵是 Ctrl+D（macOS 為 Cmd+D），但 Firefox 內建的「加入書籤」快捷鍵優先，必須先清除它，擴充套件的快捷鍵才會生效。
 2. 開啟 `about:keyboard`，在「書籤」（Bookmarks）分類找到「將目前分頁加入書籤…」（Bookmark Current Tab…），清除它的按鍵。
-3. 若仍無效，到 `about:addons`，按齒輪選「管理擴充套件快捷鍵」，把「Save the current page to Karakeep」設為 Ctrl/Cmd+D。
+3. 若仍無效，到 `about:addons`，按齒輪選「管理擴充套件快捷鍵」，把「Save the current page to Karakeep」（繁體中文介面顯示為「儲存目前網頁到 Karakeep」）設為 Ctrl/Cmd+D。
 4. 不想動內建快捷鍵時，可以略過第 2 步，把擴充套件的快捷鍵改設為其他組合。
 5. 結果以系統通知顯示（已儲存、已有這個書籤、設定有誤或失敗）。離線時會排入待送佇列，連線恢復後自動補送。
 
