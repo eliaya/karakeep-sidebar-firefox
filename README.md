@@ -42,7 +42,7 @@ npx --yes web-ext@10.9.0 run
 ## 用 Ctrl/Cmd+D 儲存目前網頁
 
 1. 預設快捷鍵是 Ctrl+D（macOS 為 Cmd+D），但 Firefox 內建的「加入書籤」快捷鍵優先，必須先清除它，擴充套件的快捷鍵才會生效。
-2. 開啟 `about:keyboard`，找到「將本頁加入書籤」（Bookmark current tab），清除它的按鍵。
+2. 開啟 `about:keyboard`，在「書籤」（Bookmarks）分類找到「將目前分頁加入書籤…」（Bookmark Current Tab…），清除它的按鍵。
 3. 若仍無效，到 `about:addons`，按齒輪選「管理擴充套件快捷鍵」，把「Save the current page to Karakeep」設為 Ctrl/Cmd+D。
 4. 不想動內建快捷鍵時，可以略過第 2 步，把擴充套件的快捷鍵改設為其他組合。
 5. 結果以系統通知顯示（已儲存、已有這個書籤、設定有誤或失敗）。離線時會排入待送佇列，連線恢復後自動補送。
