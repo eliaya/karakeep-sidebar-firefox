@@ -19,15 +19,15 @@
 | Platform | Firefox desktop only. Do not tick Firefox for Android (no sidebar there). |
 | Source code | not needed: no build step, nothing minified |
 
-Category source: the AMO categories API, https://addons.mozilla.org/api/v5/addons/categories/ (read 2026-12-07). For extensions it lists: Feeds, News & Blogging; Web Development; Download Management; Privacy & Security; Search Tools; Appearance; Bookmarks; Language Support; Photos, Music & Videos; Social & Communication; Alerts & Updates; Other; Tabs; Shopping; Games & Entertainment. "Bookmarks" fits best (browse, search and save bookmarks). "Search Tools" or "Tabs" would be a poor fit. Choose one only, as PLAN.md section 10.2 advises.
+Category source: the AMO categories API, https://addons.mozilla.org/api/v5/addons/categories/ (read 2026-12-07). For extensions it lists: Feeds, News & Blogging; Web Development; Download Management; Privacy & Security; Search Tools; Appearance; Bookmarks; Language Support; Photos, Music & Videos; Social & Communication; Alerts & Updates; Other; Tabs; Shopping; Games & Entertainment. "Bookmarks" fits best (browse, search and save bookmarks). "Search Tools" or "Tabs" would be a poor fit. Choose one only; AMO advises against a second category when one fits.
 
-## Steps (from PLAN.md section 10.3)
+## Steps
 
 Already done by development: manifest data collection declaration, PRIVACY.md, version 0.2.1, test and lint, listing texts in four languages, PNG icons, reviewer notes.
 
 Still open:
 
-1. End-to-end test against a real Karakeep server (PLAN section 8, step 5), and fix what it finds.
+1. End-to-end test against a real Karakeep server, and fix what it finds.
 2. Take 1280x800 screenshots (browser window plus sidebar) and add them to the listing.
 3. Prepare a test Karakeep server URL and API key for the reviewers (or leave the self-host instructions only) and replace the placeholder in the reviewer notes.
 4. Sign in to the AMO Developer Hub with your Firefox account and accept the Developer Agreement.
