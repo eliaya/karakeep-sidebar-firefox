@@ -423,3 +423,60 @@ test('a URL queued by add() while offline is sent by the next outbox flush with 
   ]);
   assert.deepEqual(await outbox.list(), []);
 });
+
+// ---- remove
+
+const cachedKit = (handler) => setup(handler, {
+  initial: {
+    [KEYS.bookmarks]: { a: slimBookmark(bm('a')), b: slimBookmark(bm('b')) },
+    [KEYS.scopes]: { all: ['a', 'b'], favourites: ['a'], 'list:L1': ['b', 'a'], 'tag:t-x': ['b'] },
+  },
+});
+const afterRemovingA = { all: ['b'], favourites: [], 'list:L1': ['b'], 'tag:t-x': ['b'] };
+
+test('remove sends DELETE, drops the bookmark from the cache and every scope list, and audits it', async () => {
+  const { bookmarks, fetch, backend, audits } = cachedKit(() => new Response(null, { status: 204 }));
+  assert.equal(await bookmarks.remove('a'), undefined);
+  assert.deepEqual(fetch.calls.map((c) => [c.method, c.path]), [['DELETE', '/bookmarks/a']]);
+  assert.deepEqual(Object.keys(backend.data.get(KEYS.bookmarks)), ['b']);
+  assert.deepEqual(backend.data.get(KEYS.scopes), afterRemovingA);
+  assert.deepEqual((await audits()).find((a) => a.event === 'bookmark.delete'), {
+    event: 'bookmark.delete', level: 'info', id: 'a', status: 204,
+  });
+  await bookmarks.remove('a b');
+  assert.equal(fetch.calls[1].path, '/bookmarks/a%20b');
+});
+
+test('remove treats 404 as already deleted: it resolves, prunes the cache the same way and audits status 404', async () => {
+  const { bookmarks, backend, audits } = cachedKit(() => json(404, { code: 'NOT_FOUND', message: 'Bookmark not found' }));
+  await bookmarks.remove('a');
+  assert.deepEqual(Object.keys(backend.data.get(KEYS.bookmarks)), ['b']);
+  assert.deepEqual(backend.data.get(KEYS.scopes), afterRemovingA);
+  assert.deepEqual((await audits()).find((a) => a.event === 'bookmark.delete'), {
+    event: 'bookmark.delete', level: 'info', id: 'a', status: 404,
+  });
+});
+
+test('remove rethrows a 5xx or a network failure, leaves the cache alone, queues nothing and audits the failure', async () => {
+  const cases = [
+    [() => text(500, 'boom'), (e) => e instanceof HttpError && e.status === 500, { error: 'HttpError', status: 500 }],
+    [() => { throw new TypeError('fetch failed'); }, (e) => e instanceof NetworkError, { error: 'NetworkError', status: null }],
+  ];
+  for (const [handler, expected, failure] of cases) {
+    const { bookmarks, backend, outbox, audits } = cachedKit(handler);
+    const snapshot = () => JSON.stringify([backend.data.get(KEYS.bookmarks), backend.data.get(KEYS.scopes)]);
+    const before = snapshot();
+    await assert.rejects(bookmarks.remove('a'), expected);
+    assert.equal(snapshot(), before);
+    assert.deepEqual(await outbox.list(), []);
+    assert.deepEqual((await audits()).find((a) => a.event === 'bookmark.delete.failed'), {
+      event: 'bookmark.delete.failed', level: 'warn', id: 'a', ...failure,
+    });
+  }
+});
+
+test('remove without an id rejects before making a request', async () => {
+  const { bookmarks, fetch } = setup(() => new Response(null, { status: 204 }));
+  for (const bad of [undefined, '']) await assert.rejects(bookmarks.remove(bad), TypeError, String(bad));
+  assert.equal(fetch.calls.length, 0);
+});

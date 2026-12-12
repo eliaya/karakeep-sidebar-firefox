@@ -266,6 +266,19 @@ main {
   padding-inline-end: 4px;
 }
 
+/* Delete on server rows: a quiet "x" that turns into an outlined "Delete?" in the error colour, no fill. */
+.delete {
+  color: var(--text-2);
+}
+
+.delete.armed {
+  width: auto;
+  padding: 0 8px;
+  border: 1px solid currentColor;
+  color: var(--error);
+  white-space: nowrap;
+}
+
 /* Grid view: 16:10 thumbnails, up to two lines of title, no card frame. */
 .grid {
   display: grid;

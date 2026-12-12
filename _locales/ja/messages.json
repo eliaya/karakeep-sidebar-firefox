@@ -103,6 +103,10 @@
     "message": "ブックマークを検索",
     "description": "Placeholder and accessible name of the search box."
   },
+  "sidebarRefresh": {
+    "message": "更新",
+    "description": "Tooltip and accessible name of the toolbar button that reloads the bookmark list. Firefox's own label for Reload."
+  },
   "sidebarAddBookmark": {
     "message": "ブックマークを追加",
     "description": "Tooltip and accessible name of the add button, and the name of the add panel."
@@ -217,11 +221,15 @@
   },
   "sidebarDelete": {
     "message": "削除",
-    "description": "Button that removes a failed queued bookmark."
+    "description": "Button that removes a failed queued bookmark, or deletes a bookmark from the server."
+  },
+  "sidebarDeleteConfirm": {
+    "message": "削除？",
+    "description": "A row's delete button after the first click; a second click deletes the bookmark from the server."
   },
   "sidebarActionOnBookmark": {
     "message": "$1：$2",
-    "description": "Accessible name of a row button. $1 is the action (Retry or Delete), $2 is the bookmark title."
+    "description": "Accessible name of a row button. $1 is the action (Retry, Delete or Delete?), $2 is the bookmark title."
   },
   "sidebarSmartList": {
     "message": "スマートリスト",

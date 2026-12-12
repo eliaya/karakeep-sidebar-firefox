@@ -53,6 +53,7 @@ const handlers = {
   [MSG.FLUSH_OUTBOX]: () => outbox.flush(),
   [MSG.SYNC_ALL]: () => bookmarks.syncAll(),
   [MSG.ADD_BOOKMARK]: (msg) => bookmarks.add({ url: msg.url, title: msg.title }),
+  [MSG.DELETE_BOOKMARK]: (msg) => bookmarks.remove(msg.id),
   [MSG.OUTBOX_RETRY]: async (msg) => {
     await outbox.retry(msg.clientId);
     return outbox.flush();

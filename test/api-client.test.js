@@ -45,6 +45,12 @@ test('request bypasses the HTTP cache, so offline mode cannot serve a stale list
   assert.equal(fetch.calls[0].cache, 'no-store');
 });
 
+test('a 204 with no body and no content-type resolves to { status: 204, data: null }', async () => {
+  const { api, fetch } = setup(() => new Response(null, { status: 204 }));
+  assert.deepEqual(await api.request('DELETE', '/bookmarks/b1'), { status: 204, data: null });
+  assert.equal(fetch.calls[0].method, 'DELETE');
+});
+
 test('401 with a text/plain body is UnauthorizedError, not a parse error', async () => {
   const { api } = setup(() => text(401, 'Unauthorized'));
   await assert.rejects(api.request('GET', '/users/me'), (e) => e instanceof UnauthorizedError && e.status === 401);

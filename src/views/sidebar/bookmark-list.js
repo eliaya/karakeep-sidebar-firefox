@@ -1,6 +1,6 @@
 // Bookmarks as a List (two-line rows) or a Grid (16:10 thumbnails), plus empty and error messages.
 // Items arrive with `href` already vetted by the controller; images are vetted here.
-// Events: 'open' {bookmark, newTab}, 'more', 'retry' / 'remove' (clientId), 'command' (message action).
+// Events: 'open' {bookmark, newTab}, 'more', 'retry' / 'remove' (clientId), 'delete' (id), 'command' (message action).
 
 import { h, icon, image, emit } from '../dom.js';
 import { httpUrl, hostOf } from '../../core/url.js';
@@ -19,11 +19,24 @@ function stateLabel(b) {
     : h('span', { class: 'state' }, icon('clock'), t('sidebarStatePending'));
 }
 
+const CONFIRM_MS = 4000; // how long "Delete?" waits for the second click
+const ARM_GUARD_MS = 400; // a double-click must not confirm
+
+/** A row's delete button at rest ("x") or asking to confirm ("Delete?"). */
+function setArmed(button, b, armed) {
+  const label = armed ? t('sidebarDeleteConfirm') : t('sidebarDelete');
+  button.classList.toggle('armed', armed);
+  button.replaceChildren(armed ? label : icon('close'));
+  button.title = label;
+  button.setAttribute('aria-label', t('sidebarActionOnBookmark', [label, titleOf(b)]));
+}
+
 export class BookmarkList extends EventTarget {
   #items = [];
   #mode = 'list';
   #hasMore = false;
   #links = new WeakMap();
+  #refocus = null; // id whose delete button had focus when the delete was sent
 
   constructor(container, scroller) {
     super();
@@ -73,6 +86,32 @@ export class BookmarkList extends EventTarget {
     ));
   }
 
+  /** Takes a deleted bookmark's row out in place, so the scroll position stays. Returns how many items are left. */
+  remove(id) {
+    this.#items = this.#items.filter((b) => b.id !== id);
+    const li = this.#itemOf(id);
+    if (li) {
+      if (this.#refocus === id) (li.nextElementSibling ?? li.previousElementSibling)?.querySelector('a[href], button')?.focus();
+      li.remove();
+      this.#observe(); // a shorter list may bring the sentinel into view
+    }
+    return this.#items.length;
+  }
+
+  /** Puts the "x" back on a row whose delete failed. */
+  deleteFailed(id) {
+    const li = this.#itemOf(id);
+    const button = li?.querySelector('.delete');
+    if (!button) return;
+    button.disabled = false;
+    setArmed(button, this.#links.get(li.firstElementChild), false);
+    if (this.#refocus === id) button.focus();
+  }
+
+  #itemOf(id) {
+    return [...this.container.querySelectorAll('.items > .item')].find((li) => this.#links.get(li.firstElementChild)?.id === id);
+  }
+
   #render() {
     const list = h('ul', { class: `items ${this.#mode}` }, this.#items.map((b) => this.#item(b)));
     this.container.replaceChildren(list, this.sentinel);
@@ -88,7 +127,8 @@ export class BookmarkList extends EventTarget {
   #item(b) {
     const link = this.#mode === 'grid' ? this.#tile(b) : this.#row(b);
     this.#links.set(link, b);
-    return h('li', { class: 'item' }, link, b.failed && this.#actions(b));
+    return h('li', { class: 'item' }, link, b.failed && this.#actions(b),
+      this.#mode === 'list' && !b.pending && h('span', { class: 'actions' }, this.#deleteButton(b)));
   }
 
   #row(b) {
@@ -115,5 +155,35 @@ export class BookmarkList extends EventTarget {
       onclick: () => emit(this, event, b.clientId),
     }, icon(name));
     return h('span', { class: 'actions' }, button('retry', t('commonRetry'), 'retry'), button('delete', t('sidebarDelete'), 'remove'));
+  }
+
+  /** "x", then "Delete?"; a second click within CONFIRM_MS emits 'delete'. Waiting, pointing or tabbing away undoes it. */
+  #deleteButton(b) {
+    let timer;
+    let armedAt = 0;
+    const button = h('button', { type: 'button', class: 'icon-button delete' });
+    const arm = (armed) => {
+      clearTimeout(timer);
+      setArmed(button, b, armed);
+      if (armed) {
+        armedAt = performance.now();
+        timer = setTimeout(disarm, CONFIRM_MS);
+      }
+    };
+    // Only "Delete?" goes back: a disabled button is waiting for the server and must stay disabled.
+    const disarm = () => button.classList.contains('armed') && !button.disabled && arm(false);
+    button.addEventListener('click', () => {
+      if (!button.classList.contains('armed')) return arm(true);
+      if (performance.now() - armedAt < ARM_GUARD_MS) return;
+      clearTimeout(timer);
+      this.#refocus = document.activeElement === button ? b.id : null;
+      button.disabled = true; // until the controller calls remove() or deleteFailed()
+      emit(this, 'delete', b.id);
+    });
+    // Touch and pen send pointerleave after every tap, before the click; only a mouse really leaves.
+    button.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && disarm());
+    button.addEventListener('blur', disarm);
+    arm(false);
+    return button;
   }
 }

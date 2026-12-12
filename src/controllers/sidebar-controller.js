@@ -71,6 +71,7 @@ export class SidebarController {
     list.addEventListener('more', () => this.#loadMore());
     list.addEventListener('retry', (e) => this.#outboxAction(MSG.OUTBOX_RETRY, e.detail));
     list.addEventListener('remove', (e) => this.#outboxAction(MSG.OUTBOX_REMOVE, e.detail));
+    list.addEventListener('delete', (e) => this.#delete(e.detail));
     addForm.addEventListener('add-current', () => this.#addCurrentTab());
     addForm.addEventListener('add-manual', (e) => this.#add(e.detail, () => addForm.clearManual()));
     addForm.addEventListener('close', () => this.#setAddOpen(false));
@@ -233,6 +234,18 @@ export class SidebarController {
 
   #outboxAction(type, clientId) {
     this.#send(type, { clientId }).catch((err) => this.#showError(err));
+  }
+
+  async #delete(id) {
+    const { list } = this.views;
+    try {
+      await this.#send(MSG.DELETE_BOOKMARK, { id });
+    } catch (err) {
+      list.deleteFailed(id);
+      this.#showError(err);
+      return;
+    }
+    if (list.remove(id) === 0) this.#reload(); // last row gone: reload shows the next page or the empty message
   }
 
   async #command(name) {

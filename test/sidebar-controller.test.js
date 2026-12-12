@@ -58,3 +58,26 @@ test('staying online does not send extra flushes', async () => {
   await settle();
   assert.deepEqual(sent, []);
 });
+
+test('a failed delete puts the button back and shows why; deleting the last row reloads the list', async () => {
+  const { controller, views } = setup([page(false), page(false)]);
+  await controller.start();
+  await settle();
+  const calls = [];
+  views.list.deleteFailed = (id) => calls.push(['deleteFailed', id]);
+  views.list.remove = (id) => (calls.push(['remove', id]), 0); // nothing left
+  views.list.show = () => calls.push(['show']);
+  views.status.render = (lines) => calls.push(['status', lines.map((l) => l.tone ?? null)]);
+  let answer = { ok: false, error: { name: 'NetworkError', message: 'down' } };
+  controller.browser.runtime.sendMessage = async (msg) => (calls.push([msg.type, msg.id]), answer);
+
+  views.list.dispatchEvent(new CustomEvent('delete', { detail: 'b1' }));
+  await settle();
+  assert.deepEqual(calls, [[MSG.DELETE_BOOKMARK, 'b1'], ['deleteFailed', 'b1'], ['status', ['error']]]);
+
+  calls.length = 0;
+  answer = { ok: true };
+  views.list.dispatchEvent(new CustomEvent('delete', { detail: 'b1' }));
+  await settle();
+  assert.deepEqual(calls, [[MSG.DELETE_BOOKMARK, 'b1'], ['remove', 'b1'], ['show']]);
+});

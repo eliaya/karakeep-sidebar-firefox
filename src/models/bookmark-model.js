@@ -1,5 +1,5 @@
 // Bookmarks: online reads written through to a local cache, offline reads and search from that cache,
-// "sync everything", and adding (sent now, or queued in the outbox when the server is unreachable).
+// "sync everything", adding (sent now, or queued in the outbox when the server is unreachable) and deleting.
 // Pending outbox items are merged into results on read only; they never enter the cache.
 
 import { KEYS } from '../core/store.js';
@@ -232,5 +232,32 @@ export class BookmarkModel extends EventTarget {
     const created = res.status === 201;
     this.#logger.audit('bookmark.add.sent', { url: target, id: bookmark.id, status: res.status, created });
     return { state: 'sent', created, bookmark };
+  }
+
+  /**
+   * Permanently deletes a bookmark on the server, then drops it from the cache. A 404 counts as deleted (it is
+   * already gone). Nothing is queued when offline: the error is thrown and the cache is left alone.
+   */
+  async remove(id) {
+    if (!id) throw new TypeError('A bookmark id is required');
+    let status;
+    try {
+      ({ status } = await this.#api.request('DELETE', `/bookmarks/${encodeURIComponent(id)}`));
+    } catch (err) {
+      if (err.status !== 404) {
+        this.#logger.audit('bookmark.delete.failed', { id, error: err.name, status: err.status ?? null }, 'warn');
+        throw err;
+      }
+      status = 404;
+    }
+    await this.#store.update(KEYS.bookmarks, {}, (cache) => {
+      delete cache[id];
+      return cache;
+    });
+    await this.#store.update(KEYS.scopes, {}, (scopes) => {
+      for (const [key, list] of Object.entries(scopes)) scopes[key] = list.filter((x) => x !== id);
+      return scopes;
+    });
+    this.#logger.audit('bookmark.delete', { id, status });
   }
 }

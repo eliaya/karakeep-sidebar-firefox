@@ -1,5 +1,5 @@
-// Top row: search box, add toggle, List/Grid toggle and the "more" menu.
-// Events: 'search' (raw text), 'toggle-add', 'toggle-view', 'command' ('sync' | 'options' | 'open-karakeep').
+// Top row: search box, refresh, add toggle, List/Grid toggle and the "more" menu.
+// Events: 'search' (raw text), 'toggle-add', 'toggle-view', 'command' ('retry-load' | 'sync' | 'options' | 'open-karakeep').
 
 import { emit } from '../dom.js';
 import { t } from '../../core/i18n.js';
@@ -8,6 +8,7 @@ export class Toolbar extends EventTarget {
   constructor(root, menu) {
     super();
     this.input = root.querySelector('input[type="search"]');
+    this.refreshButton = root.querySelector('[data-action="refresh"]');
     this.addButton = root.querySelector('[data-action="add"]');
     this.viewButton = root.querySelector('[data-action="view"]');
     this.menu = menu;
@@ -20,6 +21,7 @@ export class Toolbar extends EventTarget {
         emit(this, 'search', '');
       }
     });
+    this.refreshButton.addEventListener('click', () => emit(this, 'command', 'retry-load'));
     this.addButton.addEventListener('click', () => emit(this, 'toggle-add'));
     this.viewButton.addEventListener('click', () => emit(this, 'toggle-view'));
     // Placed before it shows (popovers default to the centre of the viewport), focused once it is visible.
@@ -59,6 +61,7 @@ export class Toolbar extends EventTarget {
     for (const command of ['sync', 'open-karakeep']) {
       this.menu.querySelector(`[data-command="${command}"]`).disabled = !configured;
     }
+    this.refreshButton.disabled = !configured;
     this.addButton.disabled = !configured;
   }
 }
