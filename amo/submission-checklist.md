@@ -29,14 +29,14 @@ Done:
 * End-to-end test against a local Karakeep 0.36.0 server (plain http). It found two bugs, both fixed with regression tests: the outbox did not flush when the server answered again, and the HTTP cache served a stale bookmark list.
 * Five 1280x800 screenshots (see Screenshots above).
 * 0.3.0 adds a Reload button and a delete button on List rows. Delete was tested against a throwaway Karakeep 0.36.0 server through the real API client and bookmark model: 204 deletes and prunes the cache, a second delete gets 404 and counts as deleted, the API key never reaches the logs. The button states were checked in headless Firefox with a test page.
-* Package `dist/sidebar_for_karakeep-0.3.0.zip` (from `npm run -s build`). Tag v0.3.0 is pushed to GitHub and GitLab; the GitHub release is still v0.2.1 (unsigned).
+* Package `dist/sidebar_for_karakeep-0.3.0.zip` (from `npm run -s build`). Tag v0.3.0 is pushed to GitHub and GitLab, and released on GitHub as v0.3.0 (unsigned).
 
 Still open:
 
 1. Manual checks in a real Firefox window: Ctrl/Cmd+D after clearing the built-in key in `about:keyboard`, the save notification, an https Karakeep server, the Reload and delete buttons in the real sidebar.
 2. The owner prepares a test Karakeep server URL and API key for the reviewers. Enter them only in the "Notes to Reviewer" field on AMO, never in this repository; the placeholder in `amo/reviewer-notes.md` stays.
 3. Sign in to the AMO Developer Hub with your Firefox account and accept the Developer Agreement.
-4. Create the GitHub and GitLab releases v0.3.0 (needs the GitLab web UI or a token).
+4. Create the GitLab release v0.3.0 (needs the GitLab web UI or a token).
 5. Submit, one of two ways:
    * Web: Developer Hub > Submit a New Add-on > "On this site" > upload `dist/sidebar_for_karakeep-0.3.0.zip` (from `npm run -s build`), then paste the listing fields above for each language (add en, zh-TW, zh-CN, ja as locales of the listing).
    * API: provide AMO API credentials (JWT issuer and secret) as environment variables, never in a file, and run `npx --yes web-ext@10.9.0 sign --channel=listed --source-dir . --api-key "$WEB_EXT_API_KEY" --api-secret "$WEB_EXT_API_SECRET"`. A first listed submission may also need `--amo-metadata <file.json>` with the listing fields; otherwise enter the listing text on the site.
