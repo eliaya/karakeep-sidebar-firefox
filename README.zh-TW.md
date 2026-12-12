@@ -4,12 +4,12 @@
 
 ## 簡介
 
-Sidebar for Karakeep 是 Firefox 的側邊欄擴充套件（Manifest V3），透過 REST API 在側邊欄中瀏覽、搜尋與新增自架 Karakeep 伺服器上的書籤。
+Sidebar for Karakeep 是 Firefox 的側邊欄擴充套件（Manifest V3），透過 REST API 在側邊欄中瀏覽、搜尋、新增與刪除自架 Karakeep 伺服器上的書籤。
 
 - 本專案為非官方作品，與 Karakeep 專案無隸屬或背書關係，也可與官方擴充套件並存使用。官方擴充套件負責儲存網頁，本專案負責瀏覽。
 - 需要 Firefox 140 以上，以及一台可連線的 Karakeep 伺服器。
 - 無框架、無建置步驟，直接以原生 ES modules 執行。
-- 狀態：0.2.1。已對 Karakeep 0.36.0 完成端對端測試；尚未上架 AMO。
+- 狀態：0.3.0。已對 Karakeep 0.36.0 完成端對端測試；0.3.0 新增的刪除鈕，API 呼叫與快取已對伺服器實測，按鈕本身以測試頁驗證。尚未上架 AMO。
 
 ## 功能
 
@@ -18,6 +18,8 @@ Sidebar for Karakeep 是 Firefox 的側邊欄擴充套件（Manifest V3），透
 - 顯示：List 與 Grid 兩種檢視，選擇會記在設定中。
 - 開啟書籤：點選在目前分頁開啟；中鍵、Ctrl+點選（macOS 為 Cmd+點選）在新分頁開啟。文字與檔案類書籤會開啟 Karakeep 的預覽頁。
 - 新增書籤：加入目前分頁，或手動輸入網址。
+- 重新載入：搜尋框右側的按鈕會重新載入目前的畫面。
+- 刪除書籤：在 List 檢視中點選該列的「x」，再於 4 秒內點選「刪除？」。Karakeep 會永久刪除該書籤。刪除需要連線，離線時不會排入佇列。
 - 快捷鍵：Alt+Shift+K 開啟側邊欄，可在 `about:addons` 的「管理擴充套件快速鍵」中自訂。
 - 離線可用：快取、待送佇列與自動補送，詳見「離線行為」。
 

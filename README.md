@@ -4,12 +4,12 @@ English | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md)
 
 ## Introduction
 
-Sidebar for Karakeep is a Firefox sidebar extension (Manifest V3). It uses the REST API to browse, search and add bookmarks on your self-hosted Karakeep server from the sidebar.
+Sidebar for Karakeep is a Firefox sidebar extension (Manifest V3). It uses the REST API to browse, search, add and delete bookmarks on your self-hosted Karakeep server from the sidebar.
 
 - This is an unofficial project, not affiliated with or endorsed by the Karakeep project. It can be used alongside the official extension: the official extension saves web pages, this one browses them.
 - Requires Firefox 140 or later and a reachable Karakeep server.
 - No framework and no build step: it runs as native ES modules.
-- Status: 0.2.1. Tested end to end against Karakeep 0.36.0. Not yet listed on AMO.
+- Status: 0.3.0. Tested end to end against Karakeep 0.36.0; for the 0.3.0 delete button, the API calls and the cache were tested against the server, the button itself in a test page. Not yet listed on AMO.
 
 ## Features
 
@@ -18,6 +18,8 @@ Sidebar for Karakeep is a Firefox sidebar extension (Manifest V3). It uses the R
 - Display: List and Grid views. Your choice is remembered in the settings.
 - Opening bookmarks: a click opens the bookmark in the current tab; middle-click or Ctrl+click (Cmd+click on macOS) opens it in a new tab. Text and file bookmarks open Karakeep's preview page.
 - Adding bookmarks: add the current tab, or type a URL by hand.
+- Reload: the button to the right of the search box reloads the current view.
+- Deleting bookmarks: in List view, click the "x" on a row, then click "Delete?" within 4 seconds. Karakeep deletes the bookmark permanently. Deleting needs the server; it is not queued offline.
 - Shortcuts: Alt+Shift+K opens the sidebar. You can change it under "Manage Extension Shortcuts" in `about:addons`.
 - Works offline: cache, pending queue and automatic resend. See "Offline behavior".
 
